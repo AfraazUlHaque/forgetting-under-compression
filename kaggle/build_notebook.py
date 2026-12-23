@@ -87,12 +87,13 @@ if RESUME and os.path.isdir(RESUME):
     print("resumed from", RESUME)
 '''),
         cell(f'''
-r = subprocess.run([sys.executable, "scripts/run_study.py", "--config", "{config}", "--only", "project"])
+subprocess.run([sys.executable, "scripts/run_study.py", "--config", "{config}", "--only", "project"], check=True)
 print(open("results/compute_projection.json").read())
 '''),
         cell(f'''
-r = subprocess.run([sys.executable, "scripts/run_study.py", "--config", "{config}"{only}])
-print("exit code", r.returncode)
+# A failure here is reported after the outputs are saved (next cell), so a rerun can resume.
+STUDY = subprocess.run([sys.executable, "scripts/run_study.py", "--config", "{config}"{only}])
+print("exit code", STUDY.returncode)
 '''),
         cell('''
 # Save outputs (results + final checkpoints) so the next session or the laptop can use them.
@@ -109,6 +110,7 @@ for root, _, files in os.walk("checkpoints"):
             shutil.copy2(os.path.join(root, f), dst)
 shutil.rmtree(WORK + "/data", ignore_errors=True)
 print(subprocess.run(["du", "-sh", OUT], capture_output=True, text=True).stdout)
+assert STUDY.returncode == 0, f"run_study.py failed with exit code {STUDY.returncode}; outputs saved for resume"
 '''),
     ]
     nb = {"cells": cells, "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},

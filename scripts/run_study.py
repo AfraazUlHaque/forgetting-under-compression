@@ -139,17 +139,19 @@ def main() -> None:
     do = lambda s: a.only in (None, s)
     started = time.time()
 
-    if do("overlap") and not (results / "class_overlap.json").exists():
-        subprocess.run([PY, "scripts/class_overlap.py", "--config", a.config, "--device", str(dev)], cwd=ROOT, check=True)
-    classes = read_json(results / "class_overlap.json")["chosen"][:k]
+    # The projection needs only the number of forget classes, not their names, so it runs
+    # before (and without) the class-overlap stage.
     n_train = len(cfg["seeds"]) * (1 + k)
-
     if do("project"):
         proj = project_compute(cfg, n_train, n_gpus, dev)
         write_json(results / "compute_projection.json", proj)
         print(f"[project] {proj['projected_gpu_hours_training']:.2f} GPU-h for {n_train} training runs")
         if a.only == "project":
             return
+
+    if do("overlap") and not (results / "class_overlap.json").exists():
+        subprocess.run([PY, "scripts/class_overlap.py", "--config", a.config, "--device", str(dev)], cwd=ROOT, check=True)
+    classes = read_json(results / "class_overlap.json")["chosen"][:k]
 
     if do("train"):
         jobs = []

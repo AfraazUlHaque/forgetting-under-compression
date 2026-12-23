@@ -63,7 +63,10 @@ print(sorted(os.listdir(WORK)))
 '''),
         cell('''
 # Keep Kaggle's torch; pin only what the code depends on. ToMe is a test reference (CC BY-NC 4.0).
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "timm==1.0.11",
+# ToMe's setup.py pins timm==0.4.12, which conflicts with timm 1.0.11; only tome.patch.timm is
+# used (in one test), so it is installed without its declared dependencies.
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "timm==1.0.11", "pytest"], check=True)
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps",
                 "git+https://github.com/facebookresearch/ToMe"], check=True)
 import torch, timm; print(torch.__version__, timm.__version__, torch.cuda.device_count(), "GPU(s)")
 '''),

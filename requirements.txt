@@ -11,4 +11,4 @@ pyyaml
 pytest==8.3.3
 gradio==5.50.0  # demo only
 # Test reference only (CC BY-NC 4.0, not redistributed):
-#   pip install git+https://github.com/facebookresearch/ToMe
+#   pip install --no-deps git+https://github.com/facebookresearch/ToMe   (its setup.py pins timm==0.4.12)

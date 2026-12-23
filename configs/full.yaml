@@ -1,0 +1,6 @@
+# Phase 5 full study: 3 seeds x 3 forget classes x 3 methods (39 training runs).
+inherit: pilot.yaml
+name: full
+seeds: [0, 1, 2]
+n_forget_classes: 3
+methods: [ga, rl, salun]

@@ -1,0 +1,26 @@
+# CPU smoke test of the whole pipeline on a tiny subset. Outputs go to results/smoke/
+# and must never be used in the paper, README or demo.
+inherit: pilot.yaml
+name: smoke
+results_dir: results/smoke
+ckpt_root: checkpoints/smoke
+limit_per_class: 3
+batch_size: 16
+eval_batch_size: 32
+train: {epochs: 2, lr: 2.0e-4, weight_decay: 0.05, warmup_epochs: 1, label_smoothing: 0.1, amp: true, max_steps: 2}
+unlearn:
+  forget_batch: 4
+  retain_batch: 4
+  select_tol: 100.0
+  grids:
+    ga: [{lr: 1.0e-5, epochs: 1}]
+    rl: [{lr: 1.0e-5, epochs: 1}, {lr: 3.0e-5, epochs: 1}]
+    salun: [{lr: 1.0e-5, epochs: 1, sparsity: 0.5}]
+methods: [rl, ga, salun]
+merge_rates: [0, 8, 16]
+probe_nonx_per_class: 2
+bootstrap: 200
+overlap_images_per_class: 2
+exploratory:
+  worst_case_schedule: {budget_r: 8, n_candidates: 3}
+  int8_quantization: true

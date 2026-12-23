@@ -1,0 +1,18 @@
+# data, checkpoints, environments
+data/
+checkpoints/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# credentials: never commit
+kaggle.json
+access_token
+.kaggle/
+*.env
+.env
+# kaggle build artefacts
+kaggle/*/bundle.zip
+kaggle_outputs/
+*.lock
+*.tmp

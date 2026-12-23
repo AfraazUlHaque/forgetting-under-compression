@@ -1,0 +1,18 @@
+[
+  {
+    "config": "pilot",
+    "stage": "all",
+    "gpus": 2,
+    "gpu_name": "Tesla T4",
+    "wall_hours": 0.6053473046090868,
+    "finished": "2026-12-23T23:20:35"
+  },
+  {
+    "config": "pilot",
+    "stage": "report",
+    "gpus": 0,
+    "gpu_name": null,
+    "wall_hours": 0.0016629563437567817,
+    "finished": "2026-12-24T05:08:04"
+  }
+]

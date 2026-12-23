@@ -1,0 +1,11 @@
+{
+  "measured_on": "Tesla T4",
+  "measured_sec_per_step": 0.14594564905000312,
+  "batch_size": 128,
+  "projected_hours_per_training_run": 0.14229700782375304,
+  "n_training_runs": 2,
+  "projected_gpu_hours_training": 0.2845940156475061,
+  "projected_wall_hours_training": 0.14229700782375304,
+  "note": "excludes data loading on the first epoch, unlearning and evaluation; Kaggle counts quota per session-hour, so 2 GPUs in one session cost wall hours",
+  "timestamp": "2026-12-23T22:44:23"
+}

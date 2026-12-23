@@ -196,3 +196,28 @@ hai, to subtract karne se cancel ho jaata hai (difference-in-differences jaisa).
 Kaagaz par 5 tokens lo: values [0, 1, 3, 5, 7], sizes [1, 2, 1, 1, 1], r = 1, aur token 2 ka best
 match token 1 hai. Haath se naya token list aur sizes nikaalo. Phir `test_merge_is_size_weighted_average`
 se match karo. (Answer: [0, 7, 5/3, 5] aur sizes [1, 1, 3, 1].)
+
+## Phase 4 — Pilot aur gate (2026-12-24)
+
+### Kya hua
+Kaggle pe 2x T4 GPU par pilot chala (Version 3; Version 1-2 code bugs ki wajah se training se pehle
+fail hue — dono PROGRESS.md mein likhe hain). Ek seed, ek forget class. Pehli auto class `lobster`
+thi, lekin Original model ki validation accuracy us class par median se kam thi (76 < 86), to rule ke
+hisaab se `palm_tree` li gayi. Ye "deviation" PREREGISTRATION.md mein date ke saath likha hai.
+
+### Result ko kaise padhein
+Saare numbers README ke RESULTS table mein hain (script `results/summary_pilot.json` se banata hai).
+- **Net recovery (NR)** = merging se unlearned model ki X accuracy kitni badhi, minus Retrained
+  model ki kitni badhi. Positive = bhoola hua class wapas aaya.
+- **ToMe (primary):** NR har r par negative. Matlab token merging ne forgetting ko *undo nahi kiya*,
+  balki thoda aur bhulwa diya. Gate rule ne isliye **NO-GO** diya.
+- **Attention pruning (exploratory):** NR positive aaya. Lekin ye ek seed, ek class, 100 images par
+  hai, aur pehle se primary hypothesis nahi tha — isliye ise "lead" maano, "finding" nahi.
+
+### Seekhne wali baat
+Preregistration ka fayda yahi hai: primary test fail hua to hum chupke se pruning ko "main result"
+nahi bana sakte. Naya sawaal = naya preregistration + naya data (doosre seeds/classes).
+
+### Exercise
+README table mein ToMe r=12 ki row dekho: NR -7, CI [-12, -2]. CI mein 0 kyun nahi hai, aur iska
+matlab "recovery nahi hua" se zyada strong kyun hai? (Hint: poora interval zero se neeche hai.)

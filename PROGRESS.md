@@ -2,7 +2,7 @@
 
 Resume point for any new session. Updated after each phase.
 
-## Status (2026-12-23)
+## Status (2026-12-24)
 
 | Phase | State |
 |---|---|
@@ -10,8 +10,8 @@ Resume point for any new session. Updated after each phase.
 | 2 Setup, forget classes | **Code done.** Measured ImageNet-overlap ranking and the forget-class choice run on Kaggle as the first pilot stage: **NOT RUN** on real data. |
 | 3 Implementation + tests | **Done.** All tests pass locally on CPU (see below). |
 | CPU smoke run | See "Smoke run" below. |
-| 4 Pilot + gate | **RUNNING** on Kaggle (private notebook `afraazulhaque/forgetting-compression-pilot`, Version 3, GPU T4 x2, code 4efa717). Versions 1-2 failed before training (see GPU access). No results yet. |
-| 5 Full study | NOT RUN (waits for the pilot gate). |
+| 4 Pilot + gate | **Done. Gate verdict: NO-GO** (preregistered rule). Kaggle Version 3, code 4efa717. Waiting for the author's decision on Phase 5. |
+| 5 Full study | NOT RUN. The gate says stop; the author decides (options below). |
 | 6 Merge-aware fix | Code done (`--merge-aware`), NOT RUN; only if recovery is confirmed. |
 | 7 Demo | Code done (`demo/app.py`); real models NOT RUN. |
 | 8 Paper + README | Drafts done; every number is generated and currently reads NOT RUN. |
@@ -48,12 +48,33 @@ Resume point for any new session. Updated after each phase.
 - Our from-scratch ToMe matches the official implementation numerically at r = 4, 8, 16
   (`tests/test_tome.py::test_matches_official_tome`).
 
-## Next steps
+## Pilot result (2026-12-24) — numbers from `results/summary_pilot.json`
 
-1. Wait for pilot Version 1 to finish; check the log shows all tests passing.
-2. Download outputs, copy `out/results/*` to `results/`, run
-   `python scripts/run_study.py --config configs/pilot.yaml --only report`.
-3. Read `results/summary_pilot.json` -> `gate.verdict`. **Stop at the gate** and decide on Phase 5.
+Read the generated table in README.md (RESULTS block); the points below only describe it.
+One seed, one class (palm_tree), 100 test images of X, so every point is 1 image.
+
+- **Primary (ToMe): no recovery.** Net recovery of X accuracy is negative at every r
+  (r=12: -7 points, 95% CI [-12, -2], Holm p = 0.006). Merging made the unlearned model forget
+  X slightly *more*; logit-margin recovery is also negative. Gate rule -> NO-GO.
+- **Random-merge control:** also no recovery; it destroys retained accuracy at high r.
+- **Exploratory (attention pruning, EViT-style):** X accuracy *does* come back: +9 points at r=8
+  (CI [+4, +15]) and +14 at r=16 (CI [+5, +23]), while the Original loses at most 7 retained points.
+  The logit margin does not recover with it. Exploratory, one seed, no multiple-testing correction:
+  a lead, not a finding.
+- **Exploratory, other arms:** worst-case merge schedule found no recovery (-3, CI [-7, 0]); INT8
+  dynamic quantization +1 (CI [0, +3]).
+- The linear probe separates palm_tree from other classes even in the Retrained model (AUROC ~0.99),
+  so probe recall is a weak signal for this class.
+
+## Next steps (author's decision — the spec says stop here)
+
+The preregistered gate is NO-GO for the ToMe hypothesis. Options:
+1. Stop the ToMe study and write the negative result (pilot-scale) honestly.
+2. Run Phase 5 anyway as a preregistered negative-result study (more seeds/classes, 3 methods);
+   compute is projected from this pilot's timing before anything runs.
+3. Make attention pruning the new primary question: requires a new, dated preregistration
+   (written before any new run), then a fresh pilot on other classes/seeds so the pilot data
+   that suggested it is not reused as evidence.
 
 ## Smoke run (2026-12-23/24, laptop CPU, ~45 min)
 

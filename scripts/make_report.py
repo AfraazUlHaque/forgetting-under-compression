@@ -45,17 +45,17 @@ def results_markdown(kind: str, s: dict | None) -> str:
     lines = [f"Source: `results/summary_{kind}.json` ({len(s['units'])} unit(s): {', '.join(s['units'])}; "
              f"bootstrap: {s['bootstrap']}; {s['multiple_testing']}).", ""]
     if "gate" in s:
-        lines.append(f"**Pilot gate verdict: {s['gate']['verdict']}** (rates: {s['gate']['rates']}). "
+        lines.append(f"**Pilot gate verdict: {s['gate']['verdict']}** (preregistered rule, ToMe rows only). "
                      "One seed decides whether to continue; it does not support a claim.")
         lines.append("")
-    lines += ["| model | mode | r | NR acc (pts) | 95% CI | p (Holm) | NR margin | NR probe (pts) |",
-              "|---|---|---|---|---|---|---|---|"]
+    lines += ["| model | mode | r | NR acc (pts) | 95% CI | p (raw) | p (Holm) | NR margin | NR probe (pts) |",
+              "|---|---|---|---|---|---|---|---|---|"]
     for m, modes in s["nr"].items():
         for mode, cells in modes.items():
             for rr, c in cells.items():
                 acc = c["acc"]
                 lines.append(f"| {m} | {mode} | {rr} | {acc['point']:+.1f} | [{acc['lo']:+.1f}, {acc['hi']:+.1f}] | "
-                             f"{acc.get('p_holm', float('nan')):.3f} | {c['margin']['point']:+.2f} | "
+                             f"{acc['p']:.3f} | {'—' if acc.get('p_holm') is None else format(acc['p_holm'], '.3f')} | {c['margin']['point']:+.2f} | "
                              f"{c['probe']['point']:+.1f} |")
     lines += ["", f"Headline merge rate (largest r where Original loses <= 5 retained points): {r}.",
               "GMACs per r: " + ", ".join(f"r={k}: {v:.3f}" for k, v in s["gmacs"].items())]
@@ -103,12 +103,17 @@ def compute_markdown() -> str:
         lines.append(f"- Timing projection: {NOT_RUN}.")
     p = res / "session_log.json"
     if p.exists():
-        total = 0.0
+        wall = gpu_h = 0.0
         for e in read_json(p):
-            total += e["wall_hours"] * max(1, e["gpus"]) if e["gpus"] else 0.0
+            if not e["gpus"]:  # local CPU stages (e.g. report) use no GPU quota
+                continue
+            wall += e["wall_hours"]
+            gpu_h += e["wall_hours"] * e["gpus"]
             lines.append(f"- {e['finished']}: {e['config']} / {e['stage']} on {e['gpus']} GPU(s) "
                          f"({e['gpu_name']}), {e['wall_hours']:.2f} h wall")
-        lines.append(f"- **GPU-hours used so far (sum over GPUs): {total:.2f}**")
+        lines.append(f"- **Kaggle GPU quota used by logged sessions (session wall-clock): {wall:.2f} h** "
+                     f"(GPU-hours summed over GPUs: {gpu_h:.2f}). Runs that failed before the study "
+                     "script wrote its log are recorded by hand below.")
     else:
         lines.append(f"- GPU sessions: {NOT_RUN}.")
     return "\n".join(lines) + "\n"

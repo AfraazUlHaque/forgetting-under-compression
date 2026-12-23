@@ -111,4 +111,11 @@ Smoke-test outputs live in `results/smoke/` and are never reported.
 
 ## Deviations
 
-(none yet)
+- **2026-12-24 (pilot, before any result was seen).** The auto rule's first class, `lobster`, failed
+  the validation check (Original seed-0 val accuracy 76.0 < per-class median 86.0) and was replaced
+  by the next class in the ranking, `palm_tree`, exactly as Section 4 prescribes; the check ran
+  automatically after training. The Retrained-without-lobster model was trained (and is kept in
+  `results/runs/`) but not used. Recorded here because any replacement counts as a deviation.
+- **2026-12-24 (code, no design change).** Two notebook bugs stopped pilot Versions 1-2 before any
+  training: an install conflict (ToMe pins timm 0.4.12) and the timing projection reading the class
+  table before it existed. Both were fixed (commits 2286165, 4efa717); the design is unchanged.

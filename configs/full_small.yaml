@@ -1,0 +1,7 @@
+# Final check of the main result on DeiT-Small (run only if quota allows).
+inherit: full.yaml
+name: full_small
+model: deit_small_patch16_224
+ckpt_root: checkpoints/small
+results_dir: results/small
+seeds: [0]

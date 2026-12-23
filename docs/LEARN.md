@@ -134,7 +134,7 @@ dusri class ki image ke byte-identical hain. (Hint: `src.splits.image_hashes`.)
    **feature drift back to Original** (humara naya mechanism metric).
 6. **Stats:** paired bootstrap, two-level bootstrap, Holm correction, pilot gate — sab pure numpy,
    unit-tested.
-7. 49 tests — including **official ToMe se numerical match** (r = 4, 8, 16).
+7. 42 tests — including **official ToMe se numerical match** (r = 4, 8, 16).
 
 ### Key code: bipartite merge (src/tome.py)
 ```python

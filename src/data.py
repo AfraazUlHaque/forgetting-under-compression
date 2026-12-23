@@ -137,6 +137,6 @@ def preprocess_pil(img, img_size: int = 224) -> torch.Tensor:
     """Single PIL image -> normalised (1, 3, H, W) tensor, same pipeline as evaluation
     (downsample to 32x32 first, so demo inputs look like CIFAR to the model)."""
     img = img.convert("RGB").resize((32, 32))
-    x = torch.from_numpy(np.asarray(img)).permute(2, 0, 1)[None].float() / 255.0
+    x = torch.from_numpy(np.array(img)).permute(2, 0, 1)[None].float() / 255.0
     x = F.interpolate(x, size=img_size, mode="bilinear", align_corners=False)
     return (x - MEAN) / STD

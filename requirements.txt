@@ -9,6 +9,6 @@ scikit-learn
 matplotlib
 pyyaml
 pytest==8.3.3
-gradio==4.44.1  # demo only
+gradio==5.50.0  # demo only
 # Test reference only (CC BY-NC 4.0, not redistributed):
 #   pip install git+https://github.com/facebookresearch/ToMe

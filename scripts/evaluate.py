@@ -28,6 +28,8 @@ from src.schedule import tokens_per_layer, vit_gmacs
 from src.tome import Reducer
 from scripts.unlearn import load_trained
 
+EMBED_DIM = {"deit_tiny_patch16_224": 192, "deit_small_patch16_224": 384}  # both depth 12, patch 16
+
 
 def model_list(ctx, seed: int, forget: str) -> dict[str, Path]:
     """Checkpoints to evaluate; unlearned models whose method failed selection are skipped
@@ -114,7 +116,7 @@ def evaluate(cfg: dict, seed: int, forget: str, device: torch.device) -> Path:
         "n_test_x": int(np.sum(ctx.data.y_test[ctx.test_idx] == x_cls)),
         "merge_rates": rates, "modes": modes,
         "expected_tokens_per_layer": {str(r): tokens_per_layer(197, r, depth) for r in rates},
-        "gmacs": {str(r): vit_gmacs(r) for r in rates},
+        "gmacs": {str(r): vit_gmacs(r, dim=EMBED_DIM[cfg["model"]]) for r in rates},
         "models": {}, "latency_ms_per_image": {}, "exploratory": {},
     }
     ckpts = model_list(ctx, seed, forget)

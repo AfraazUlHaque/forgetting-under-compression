@@ -16,3 +16,6 @@ kaggle/*/bundle.zip
 kaggle_outputs/
 *.lock
 *.tmp
+
+# smoke outputs are reproducible and never reported
+results/smoke/

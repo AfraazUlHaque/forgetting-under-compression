@@ -10,17 +10,18 @@ Resume point for any new session. Updated after each phase.
 | 2 Setup, forget classes | **Code done.** Measured ImageNet-overlap ranking and the forget-class choice run on Kaggle as the first pilot stage: **NOT RUN** on real data. |
 | 3 Implementation + tests | **Done.** All tests pass locally on CPU (see below). |
 | CPU smoke run | See "Smoke run" below. |
-| 4 Pilot + gate | **NOT RUN.** Needs a Kaggle GPU session; notebook is built at `kaggle/pilot/`. |
+| 4 Pilot + gate | **RUNNING** (started 2026-12-24): private Kaggle notebook `afraazulhaque/forgetting-compression-pilot`, Version 1, GPU T4 x2, code at commit 548e16d. No results yet. |
 | 5 Full study | NOT RUN (waits for the pilot gate). |
 | 6 Merge-aware fix | Code done (`--merge-aware`), NOT RUN; only if recovery is confirmed. |
 | 7 Demo | Code done (`demo/app.py`); real models NOT RUN. |
 | 8 Paper + README | Drafts done; every number is generated and currently reads NOT RUN. |
 
-## What blocks GPU work
+## GPU access
 
-- No Kaggle credentials on this machine (`~/.kaggle/` absent, no `KAGGLE_API_TOKEN`) and the Kaggle
-  CLI is not installed. Per the project rules the token is set up by the author, never by Claude.
-- Workaround ready: `kaggle/pilot/pilot.ipynb` is self-contained. Upload steps: `kaggle/README.md`.
+- 2026-12-24: the author signed in to Kaggle in the app's browser; the pilot notebook was imported
+  by hand (File > Import Notebook), set to GPU T4 x2 with internet on, kept private, and started
+  with Save Version > Save & Run All (Commit). Kaggle showed 30 GPU-hours left this week before the run.
+- Still no Kaggle CLI token on this machine; outputs are downloaded from the notebook's Output tab.
 
 ## Local environment notes
 
@@ -41,12 +42,10 @@ Resume point for any new session. Updated after each phase.
 
 ## Next steps
 
-1. Author: set up the Kaggle token (`kaggle auth login`, or `~/.kaggle/access_token`).
-2. `python kaggle/build_notebook.py --config configs/pilot.yaml --user <kaggle-username>`
-3. `kaggle kernels push -p kaggle/pilot --accelerator NvidiaTeslaT4` (or upload by hand).
-4. Download outputs, copy `out/results/*` to `results/`, run
+1. Wait for pilot Version 1 to finish; check the log shows all tests passing.
+2. Download outputs, copy `out/results/*` to `results/`, run
    `python scripts/run_study.py --config configs/pilot.yaml --only report`.
-5. Read `results/summary_pilot.json` -> `gate.verdict`. **Stop at the gate** and decide on Phase 5.
+3. Read `results/summary_pilot.json` -> `gate.verdict`. **Stop at the gate** and decide on Phase 5.
 
 ## Smoke run (2026-12-23/24, laptop CPU, ~45 min)
 

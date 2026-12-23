@@ -10,7 +10,7 @@ Resume point for any new session. Updated after each phase.
 | 2 Setup, forget classes | **Code done.** Measured ImageNet-overlap ranking and the forget-class choice run on Kaggle as the first pilot stage: **NOT RUN** on real data. |
 | 3 Implementation + tests | **Done.** All tests pass locally on CPU (see below). |
 | CPU smoke run | See "Smoke run" below. |
-| 4 Pilot + gate | **RUNNING** (started 2026-12-24): private Kaggle notebook `afraazulhaque/forgetting-compression-pilot`, Version 1, GPU T4 x2, code at commit 548e16d. No results yet. |
+| 4 Pilot + gate | **RUNNING** on Kaggle (private notebook `afraazulhaque/forgetting-compression-pilot`, Version 3, GPU T4 x2, code 4efa717). Versions 1-2 failed before training (see GPU access). No results yet. |
 | 5 Full study | NOT RUN (waits for the pilot gate). |
 | 6 Merge-aware fix | Code done (`--merge-aware`), NOT RUN; only if recovery is confirmed. |
 | 7 Demo | Code done (`demo/app.py`); real models NOT RUN. |
@@ -22,6 +22,14 @@ Resume point for any new session. Updated after each phase.
   by hand (File > Import Notebook), set to GPU T4 x2 with internet on, kept private, and started
   with Save Version > Save & Run All (Commit). Kaggle showed 30 GPU-hours left this week before the run.
 - Still no Kaggle CLI token on this machine; outputs are downloaded from the notebook's Output tab.
+- Version 1 failed after 22 s at `pip install`: ToMe's setup.py pins `timm==0.4.12`. Fix: install
+  ToMe with `--no-deps` (commit 2286165).
+- Version 2 failed after 321 s: all 42 tests passed on Kaggle (torch 2.11.0+cu130, Python 3.13,
+  2x T4), then `--only project` read `class_overlap.json` before it existed. Fix: the projection
+  needs only the number of classes and now runs first; notebook steps fail loudly (commit 4efa717).
+- Version 3: tests passed again (42/42); timing projection on a T4 written to
+  `results/compute_projection.json`; class-overlap stage chose lobster, palm_tree, flatfish
+  (pending the validation-accuracy check); training started on both GPUs.
 
 ## Local environment notes
 

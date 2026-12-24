@@ -22,7 +22,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INCLUDE = ["src", "scripts", "configs", "tests", "requirements.txt", "PREREGISTRATION.md",
+INCLUDE = ["src", "scripts", "configs", "tests", "requirements.txt", "PREREGISTRATION.md", "PREREGISTRATION_PRUNING.md",
            "README.md", "COMPUTE_LOG.md", "paper/numbers.tex"]
 
 
@@ -100,6 +100,15 @@ print("exit code", STUDY.returncode)
 OUT = "/kaggle/working/out"
 os.makedirs(OUT, exist_ok=True)
 shutil.copytree("results", f"{OUT}/results", dirs_exist_ok=True)
+# Compact copies (no indentation) of every result file except the large per-image eval files, so
+# each stays under Kaggle's 100 KB file-preview limit and can be fetched without the CLI.
+import json, pathlib
+for f in pathlib.Path("results").rglob("*.json"):
+    if "eval" in f.parts:
+        continue
+    dst = pathlib.Path(OUT, "results_min", f)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_text(json.dumps(json.loads(f.read_text()), separators=(",", ":")))
 if os.path.isdir("figures"):
     shutil.copytree("figures", f"{OUT}/figures", dirs_exist_ok=True)
 for root, _, files in os.walk("checkpoints"):

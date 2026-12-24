@@ -50,7 +50,7 @@ def reduced_forward(
     n0 = x.shape[1]
     for i, blk in enumerate(vit.blocks):
         # sizes are all 1 until the first reduction, and log(1) = 0, so skip the no-op add
-        use_size = reducer.prop_attn and reducer.mode != "prune" and x.shape[1] < n0
+        use_size = reducer.prop_attn and reducer.mode not in ("prune", "random_prune") and x.shape[1] < n0
         a, metric, cls_attn = _attention(blk.attn, blk.norm1(x), size if use_size else None)
         x = x + blk.drop_path1(blk.ls1(a))
         x, size = reducer(i, x, size, metric, cls_attn)

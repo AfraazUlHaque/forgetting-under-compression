@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 
 from src.common import ROOT, load_config, read_json, resolve
 
-COLORS = {"tome": "#2a6fdb", "random": "#9a9a9a", "prune": "#e07b22",
+COLORS = {"tome": "#2a6fdb", "random": "#9a9a9a", "prune": "#e07b22", "random_prune": "#c9a27a",
           "original": "#222222", "retrained": "#2e9e5b"}
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
 
@@ -82,7 +82,7 @@ def main() -> None:
     cfg = load_config(ap.parse_args().config)
     summary = resolve(cfg, "results_dir") / f"summary_{cfg['name']}.json"
     s = read_json(summary)
-    out = (resolve(cfg, "results_dir") / "figures") if cfg["name"] == "smoke" else ROOT / "figures"
+    out = (resolve(cfg, "results_dir") / "figures") if cfg["name"].startswith("smoke") else ROOT / "figures"
     out.mkdir(parents=True, exist_ok=True)
     name = cfg["name"]
     fig_net_recovery(s, out / f"{name}_net_recovery_acc.png")

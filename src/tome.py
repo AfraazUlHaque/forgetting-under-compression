@@ -16,7 +16,7 @@ import torch
 
 from .schedule import as_layer_rs, capped_r
 
-MODES = ("tome", "random", "prune")
+MODES = ("tome", "random", "prune", "random_prune")
 
 
 def _gather(t: torch.Tensor, idx: torch.Tensor) -> torch.Tensor:
@@ -91,12 +91,30 @@ def attention_prune(
     return _gather(x, keep), _gather(size, keep)
 
 
+def random_prune(
+    x: torch.Tensor, size: torch.Tensor, r: int, generator: torch.Generator
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Drop r patch tokens chosen uniformly at random (control for attention_prune).
+
+    Same token schedule as attention_prune; only the choice of dropped tokens differs.
+    """
+    n = x.shape[1]
+    r = capped_r(r, n)
+    if r == 0:
+        return x, size
+    with torch.no_grad():
+        scores = torch.rand(x.shape[0], n - 1, generator=generator).to(x.device)
+        keep = scores.topk(n - 1 - r, dim=-1).indices + 1
+        keep = torch.cat([torch.zeros_like(keep[:, :1]), keep.sort(dim=-1).values], dim=1)
+    return _gather(x, keep), _gather(size, keep)
+
+
 @dataclass
 class Reducer:
     """Per-forward token-reduction policy.
 
     r: constant merges per layer, or a per-layer list (used by the worst-case schedule
-    search). mode: 'tome', 'random' or 'prune'. prop_attn: add log(size) to attention
+    search). mode: 'tome', 'random', 'prune' or 'random_prune'. prop_attn: add log(size) to attention
     logits so a merged token keeps the attention mass of all patches it represents.
     """
 
@@ -122,7 +140,9 @@ class Reducer:
             x, size = bipartite_merge(x, size, metric, r)
         elif self.mode == "random":
             x, size = bipartite_merge(x, size, metric, r, generator=self._gen, random_pairs=True)
-        else:
+        elif self.mode == "prune":
             x, size = attention_prune(x, size, cls_attn, r)
+        else:
+            x, size = random_prune(x, size, r, self._gen)
         self.trace.append(x.shape[1])
         return x, size

@@ -104,7 +104,7 @@ def project_compute(cfg: dict, n_train_runs: int, n_gpus: int, device: torch.dev
 
 def confirm_classes(cfg: dict, results: Path, ckpts: Path, k: int) -> list[str]:
     """Rule from Phase 2: chosen classes must reach the median per-class validation accuracy
-    of the seed-0 Original. Any replacement is logged as a deviation."""
+    of the Original trained with the config's first seed. Any replacement is logged as a deviation."""
     ov = read_json(results / "class_overlap.json")
     hist = read_json(ckpts / run_id("original", cfg["seeds"][0]) / "history.json")
     val = dict(zip(CLASSES, hist["val_acc_per_class"]))

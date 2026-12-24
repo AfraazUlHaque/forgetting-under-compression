@@ -1,6 +1,6 @@
 """Write every reported number into README.md, paper/numbers.tex and COMPUTE_LOG.md.
 
-Numbers come only from results/summary_full.json (preferred) or results/summary_pilot.json.
+Numbers come only from results/summary_full.json (preferred) or results/summary_pilot.json, and\nthe pruning pilot's results/pruning_pilot/summary_pruning_pilot.json.
 Smoke-test results are never read. Anything missing is written as NOT RUN.
 
 Usage: python scripts/make_report.py
@@ -37,14 +37,14 @@ def fmt(x: float | None, nd: int = 1) -> str:
     return NOT_RUN if x is None else f"{x:.{nd}f}"
 
 
-def results_markdown(kind: str, s: dict | None) -> str:
+def results_markdown(kind: str, s: dict | None, source: str | None = None) -> str:
     if s is None:
         return (f"**Status: {NOT_RUN}.** No experiment has been run on GPU yet, so there is no finding. "
                 "See PROGRESS.md for how to run the pilot.\n")
     r = headline_r(s)
-    lines = [f"Source: `results/summary_{kind}.json` ({len(s['units'])} unit(s): {', '.join(s['units'])}; "
+    lines = [f"Source: `{source or f'results/summary_{kind}.json'}` ({len(s['units'])} unit(s): {', '.join(s['units'])}; "
              f"bootstrap: {s['bootstrap']}; {s['multiple_testing']}).", ""]
-    if "gate" in s:
+    if "gate" in s and "primary" not in s["gate"]:
         lines.append(f"**Pilot gate verdict: {s['gate']['verdict']}** (preregistered rule, ToMe rows only). "
                      "One seed decides whether to continue; it does not support a claim.")
         lines.append("")
@@ -90,33 +90,63 @@ def tex_numbers(kind: str, s: dict | None) -> str:
         f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in macros.items())
 
 
+STUDY_DIRS = [("original study (ToMe)", "results"), ("pruning pilot", "results/pruning_pilot")]
+
+
 def compute_markdown() -> str:
-    res = ROOT / "results"
-    lines = []
-    p = res / "compute_projection.json"
-    if p.exists():
-        j = read_json(p)
-        lines.append(f"- Measured on {j['measured_on']}: {j['measured_sec_per_step']:.3f} s/step at batch "
-                     f"{j['batch_size']}; projected {j['projected_gpu_hours_training']:.2f} GPU-h for "
-                     f"{j['n_training_runs']} training runs ({j['timestamp']}).")
-    else:
-        lines.append(f"- Timing projection: {NOT_RUN}.")
-    p = res / "session_log.json"
-    if p.exists():
-        wall = gpu_h = 0.0
-        for e in read_json(p):
-            if not e["gpus"]:  # local CPU stages (e.g. report) use no GPU quota
-                continue
-            wall += e["wall_hours"]
-            gpu_h += e["wall_hours"] * e["gpus"]
-            lines.append(f"- {e['finished']}: {e['config']} / {e['stage']} on {e['gpus']} GPU(s) "
-                         f"({e['gpu_name']}), {e['wall_hours']:.2f} h wall")
-        lines.append(f"- **Kaggle GPU quota used by logged sessions (session wall-clock): {wall:.2f} h** "
-                     f"(GPU-hours summed over GPUs: {gpu_h:.2f}). Runs that failed before the study "
-                     "script wrote its log are recorded by hand below.")
-    else:
-        lines.append(f"- GPU sessions: {NOT_RUN}.")
+    lines, wall_all = [], 0.0
+    for label, rel in STUDY_DIRS:
+        res = ROOT / rel
+        if not res.exists():
+            continue
+        lines.append(f"**{label}** (`{rel}/`)")
+        p = res / "compute_projection.json"
+        if p.exists():
+            j = read_json(p)
+            lines.append(f"- Measured on {j['measured_on']}: {j['measured_sec_per_step']:.3f} s/step at batch "
+                         f"{j['batch_size']}; projected {j['projected_gpu_hours_training']:.2f} GPU-h for "
+                         f"{j['n_training_runs']} training runs ({j['timestamp']}).")
+        else:
+            lines.append(f"- Timing projection: {NOT_RUN}.")
+        p = res / "session_log.json"
+        if p.exists():
+            wall = gpu_h = 0.0
+            for e in read_json(p):
+                if not e["gpus"]:  # local CPU stages (e.g. report) use no GPU quota
+                    continue
+                wall += e["wall_hours"]
+                gpu_h += e["wall_hours"] * e["gpus"]
+                lines.append(f"- {e['finished']}: {e['config']} / {e['stage']} on {e['gpus']} GPU(s) "
+                             f"({e['gpu_name']}), {e['wall_hours']:.2f} h wall")
+            wall_all += wall
+            lines.append(f"- Session wall-clock (Kaggle quota) logged here: {wall:.2f} h "
+                         f"(GPU-hours summed over GPUs: {gpu_h:.2f}).")
+        else:
+            lines.append(f"- GPU sessions: {NOT_RUN}.")
+        lines.append("")
+    lines.append(f"- **Kaggle GPU quota used by logged sessions, all studies: {wall_all:.2f} h.** Runs that "
+                 "failed before the study script wrote its log are recorded by hand below.")
     return "\n".join(lines) + "\n"
+
+
+def pruning_markdown() -> str:
+    p = ROOT / "results" / "pruning_pilot" / "summary_pruning_pilot.json"
+    if not p.exists():
+        return f"**Status: {NOT_RUN}.** See PREREGISTRATION_PRUNING.md for the design.\n"
+    s = read_json(p)
+    g = s["gate"]
+    pr = g["primary"]
+    lines = [f"**Pruning-pilot gate verdict: {g['verdict']}** (PREREGISTRATION_PRUNING.md, Section 6). "
+             f"Primary: NR of X accuracy for `{pr['model']}` under `{pr['mode']}` at r = {pr['r']}.", "",
+             f"- Primary NR: {g['nr_acc']['point']:+.1f} points, 95% CI [{g['nr_acc']['lo']:+.1f}, "
+             f"{g['nr_acc']['hi']:+.1f}], Holm p = {g['nr_acc'].get('p_holm', float('nan')):.3f}.",
+             f"- NR({pr['mode']}) - NR({pr['control']}): {g['control_difference']['point']:+.1f} points, "
+             f"95% CI [{g['control_difference']['lo']:+.1f}, {g['control_difference']['hi']:+.1f}].",
+             f"- Original's retained-accuracy loss under {pr['mode']} at r = {pr['r']}: "
+             f"{g['orig_retain_drop']:.2f} points.",
+             "- Checks: " + ", ".join(f"{k} = {v}" for k, v in g["checks"].items()), ""]
+    body = results_markdown("pruning_pilot", s, source="results/pruning_pilot/summary_pruning_pilot.json")
+    return "\n".join(lines) + "\n" + body
 
 
 def replace_block(path: Path, tag: str, body: str) -> None:
@@ -131,6 +161,7 @@ def main() -> None:
     kind, s = pick_summary()
     replace_block(ROOT / "README.md", "RESULTS", results_markdown(kind, s))
     (ROOT / "paper" / "numbers.tex").write_text(tex_numbers(kind, s), encoding="utf-8")
+    replace_block(ROOT / "README.md", "PRUNING", pruning_markdown())
     replace_block(ROOT / "COMPUTE_LOG.md", "COMPUTE", compute_markdown())
     print(f"report written from: {kind}")
 

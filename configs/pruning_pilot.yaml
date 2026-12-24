@@ -1,0 +1,18 @@
+# Pruning pilot (PREREGISTRATION_PRUNING.md). Fresh seeds and classes: nothing used by the ToMe
+# pilot (seed 0, palm_tree, lobster, superclass trees) is reused as evidence here.
+inherit: pilot.yaml
+name: pruning_pilot
+results_dir: results/pruning_pilot
+ckpt_root: checkpoints/pruning_pilot
+seeds: [1, 2]
+forget_classes: auto
+n_forget_classes: 2
+exclude_classes: [palm_tree, lobster]
+exclude_superclasses: [trees]
+methods: [rl, salun]                    # rl = primary (as in the ToMe pilot); salun = secondary
+merge_rates: [0, 4, 8, 12, 16]
+modes: [prune, random_prune, tome, random]
+primary: {model: unlearned_rl, mode: prune, r: 8, control: random_prune}
+exploratory:
+  worst_case_schedule: null             # not part of this pilot
+  int8_quantization: false

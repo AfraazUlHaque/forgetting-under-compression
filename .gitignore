@@ -19,3 +19,4 @@ kaggle_outputs/
 
 # smoke outputs are reproducible and never reported
 results/smoke/
+results/smoke_pruning/

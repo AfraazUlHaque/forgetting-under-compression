@@ -22,7 +22,7 @@ import torch
 from src.cifar_meta import CLASSES, HAND_OVERLAP, SUPERCLASS_OF
 from src.common import build_ctx, limit_per_class, load_config, write_json
 from src.data import DeviceBatches
-from src.decisions import choose_forget_classes
+from src.decisions import allowed_classes, choose_forget_classes
 from src.models import create_vit
 
 
@@ -86,7 +86,12 @@ def main() -> None:
     out = ctx.results / "class_overlap.json"
     rows = measure(ctx, torch.device(args.device))
     scores = {c: r["score"] for c, r in rows.items()}
-    ranking = choose_forget_classes(scores, SUPERCLASS_OF, None, k=20)  # one per superclass, lowest first
+    # Classes or superclasses used by an earlier study are removed before ranking.
+    excl_c, excl_s = cfg.get("exclude_classes", []), cfg.get("exclude_superclasses", [])
+    ok = allowed_classes(scores, SUPERCLASS_OF, excl_c, excl_s)
+    scores = {c: scores[c] for c in ok}
+    n_super = len({SUPERCLASS_OF[c] for c in ok})
+    ranking = choose_forget_classes(scores, SUPERCLASS_OF, None, k=n_super)  # one per superclass, lowest first
     if cfg["forget_classes"] == "auto":
         chosen, why = ranking[:3], "auto: 3 lowest measured-overlap classes, one per superclass"
     else:
@@ -95,6 +100,7 @@ def main() -> None:
         "rule": "score = consistency x mean confidence of the ImageNet head on training-split images",
         "rows": rows,
         "ranking_one_per_superclass": ranking,
+        "excluded": {"classes": excl_c, "superclasses": excl_s},
         "chosen": chosen,
         "why": why,
         "val_acc_confirmed": False,

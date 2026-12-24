@@ -32,6 +32,13 @@ def net_recovery(u_r: np.ndarray, u_0: np.ndarray, t_r: np.ndarray, t_0: np.ndar
     return float((np.mean(u_r) - np.mean(u_0)) - (np.mean(t_r) - np.mean(t_0)))
 
 
+def nr_difference(*arrays: np.ndarray) -> float:
+    """NR of arm A minus NR of arm B; arrays = A's (u_r, u_0, t_r, t_0) then B's."""
+    if len(arrays) != 8:
+        raise ValueError("expected 8 arrays: four per arm")
+    return net_recovery(*arrays[:4]) - net_recovery(*arrays[4:])
+
+
 def two_sided_p(samples: np.ndarray, null: float = 0.0) -> float:
     """Bootstrap two-sided p-value for H0: statistic == null (add-one smoothed)."""
     s = np.asarray(samples)

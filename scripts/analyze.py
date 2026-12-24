@@ -16,8 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np
 
 from src.common import load_config, read_json, resolve, write_json
-from src.decisions import pilot_gate
-from src.stats import hierarchical_bootstrap, holm, net_recovery, paired_bootstrap
+from src.decisions import pilot_gate, primary_gate
+from src.stats import hierarchical_bootstrap, holm, net_recovery, nr_difference, paired_bootstrap
 
 METRICS = {"acc": "correct", "margin": "margin"}  # per-image keys in eval JSON
 
@@ -44,6 +44,23 @@ def nr_estimate(evals: list[dict], model: str, mode: str, r: int, key: str, n_bo
     if len(units) == 1:
         return paired_bootstrap(units[0], net_recovery, n_boot, seed)
     return hierarchical_bootstrap(units, net_recovery, n_boot, seed)
+
+
+def control_difference(evals: list[dict], model: str, arm: str, control: str, r: int, key: str,
+                       n_boot: int, seed: int):
+    """Estimate NR(arm) - NR(control) at rate r, paired within each unit's images."""
+    units = []
+    for ev in evals:
+        if model not in ev["models"]:
+            continue
+        four = lambda mode: [_arrays(ev, model, mode, r, key), _arrays(ev, model, mode, 0, key),
+                             _arrays(ev, "retrained", mode, r, key), _arrays(ev, "retrained", mode, 0, key)]
+        units.append(four(arm) + four(control))
+    if not units:
+        return None
+    if len(units) == 1:
+        return paired_bootstrap(units[0], nr_difference, n_boot, seed)
+    return hierarchical_bootstrap(units, nr_difference, n_boot, seed)
 
 
 def describe(evals: list[dict], model: str, mode: str, r: int, key: str = "test") -> dict:
@@ -104,7 +121,9 @@ def analyze(cfg: dict) -> Path:
     for mdl in ["original", "retrained", *unlearned]:
         table["descriptive"][mdl] = {mode: {str(r): describe(evals, mdl, mode, r) for r in rates} for mode in modes}
 
-    family = []  # primary family for Holm: ToMe accuracy NR over all unlearned models and r > 0
+    primary = cfg.get("primary")  # preregistered primary arm; the original study's is ToMe
+    pmode = primary["mode"] if primary else "tome"
+    family = []  # primary family for Holm: accuracy NR of the primary mode, all unlearned models, r > 0
     for mdl in unlearned:
         table["nr"][mdl] = {}
         for mode in modes:
@@ -115,16 +134,16 @@ def analyze(cfg: dict) -> Path:
                     est = nr_estimate(evals, mdl, mode, r, key, n_boot, seed=r)
                     cell[name] = est.to_dict() if est else None
                 table["nr"][mdl][mode][str(r)] = cell
-                if mode == "tome":
+                if mode == pmode:
                     family.append((mdl, str(r)))
-    adj = holm([table["nr"][m]["tome"][r]["acc"]["p"] for m, r in family]) if family else []
+    adj = holm([table["nr"][m][pmode][r]["acc"]["p"] for m, r in family]) if family else []
     for (m, r), p in zip(family, adj):
-        table["nr"][m]["tome"][r]["acc"]["p_holm"] = p
+        table["nr"][m][pmode][r]["acc"]["p_holm"] = p
 
     out = {
         "config": cfg["name"], "units": [f"s{e['seed']}_{e['forget_class']}" for e in evals],
         "bootstrap": "image-level paired" if len(evals) == 1 else "two-level (units, then images)",
-        "multiple_testing": f"Holm over {len(family)} ToMe accuracy tests (methods x r)",
+        "multiple_testing": f"Holm over {len(family)} {pmode} accuracy tests (methods x r)",
         "gmacs": evals[0]["gmacs"], "tokens_per_layer": evals[0]["expected_tokens_per_layer"],
         "latency_ms_per_image": evals[0]["latency_ms_per_image"],
         "unlearning_selection": [{k: u[k] for k in ("run_id", "selected", "method_failed", "reference_val")}
@@ -147,6 +166,14 @@ def analyze(cfg: dict) -> Path:
                 "nr_probe": nr["tome"][str(r)]["probe"]["point"], "nr_probe_lo": nr["tome"][str(r)]["probe"]["lo"],
             })
         out["gate"] = {"rows": rows, **pilot_gate(rows)}
+    if primary and primary["model"] in unlearned:
+        m, r, ctrl = primary["model"], primary["r"], primary["control"]
+        est = table["nr"][m][pmode][str(r)]["acc"]
+        diff = control_difference(evals, m, pmode, ctrl, r, "correct", n_boot, seed=1000 + r)
+        o = table["descriptive"]["original"][pmode]
+        drop = o["0"]["retain_acc"] - o[str(r)]["retain_acc"]
+        out["gate"] = {"primary": primary, "nr_acc": est, "control_difference": diff.to_dict(),
+                       "orig_retain_drop": drop, **primary_gate(est, diff.to_dict(), drop)}
     path = results / f"summary_{cfg['name']}.json"
     write_json(path, out)
     print(f"summary -> {path}" + (f"; gate: {out['gate']['verdict']}" if "gate" in out else ""))

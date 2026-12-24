@@ -111,3 +111,32 @@ def test_manifest_records_and_survives_reload(tmp_path):
     m2 = Manifest(tmp_path / "manifest.json")
     assert m2.is_done("original_s0") and m2.status("retrained_s0_x") == "failed"
     assert not (tmp_path / "manifest.lock").exists()
+
+
+# --- pruning preregistration (2026-12-24) ---
+from src.decisions import allowed_classes, primary_gate  # noqa: E402
+from src.stats import nr_difference  # noqa: E402
+
+
+def test_allowed_classes_removes_classes_and_superclasses():
+    sup = {"a": "s1", "b": "s1", "c": "s2", "d": "s3"}
+    assert allowed_classes(list(sup), sup, ["d"], ["s1"]) == ["c"]
+    with pytest.raises(ValueError):
+        allowed_classes(list(sup), sup, ["zzz"], [])
+
+
+def test_nr_difference_is_difference_of_two_nrs():
+    one, zero = np.ones(4), np.zeros(4)
+    # arm A: unlearned 0 -> 1 (NR = 1); arm B: no change (NR = 0)
+    assert nr_difference(one, zero, zero, zero, zero, zero, zero, zero) == 1.0
+    with pytest.raises(ValueError):
+        nr_difference(one, zero)
+
+
+def test_primary_gate_cases():
+    est = lambda p, lo: {"point": p, "lo": lo, "hi": p + 5}
+    assert primary_gate(est(9, 4), est(6, 1), 1.6)["verdict"] == "GO"
+    assert primary_gate(est(9, 4), est(6, -1), 1.6)["verdict"] == "BORDERLINE"  # control not beaten
+    assert primary_gate(est(4, 1), est(6, 1), 1.6)["verdict"] == "BORDERLINE"   # below 5 points
+    assert primary_gate(est(9, 4), est(6, 1), 7.0)["verdict"] == "NO-GO"        # Original breaks
+    assert primary_gate(est(9, -1), est(6, 1), 1.6)["verdict"] == "NO-GO"       # CI includes 0

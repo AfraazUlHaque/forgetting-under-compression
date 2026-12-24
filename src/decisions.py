@@ -58,6 +58,42 @@ def choose_forget_classes(
     return chosen
 
 
+def allowed_classes(
+    names, superclass: dict[str, str], exclude_classes=(), exclude_superclasses=()
+) -> list[str]:
+    """Classes that a study may use, after removing earlier-used classes and superclasses."""
+    bad_cls, bad_sup = set(exclude_classes), set(exclude_superclasses)
+    unknown = (bad_cls - set(superclass)) | (bad_sup - set(superclass.values()))
+    if unknown:
+        raise ValueError(f"unknown class or superclass in exclusions: {sorted(unknown)}")
+    return [n for n in names if n not in bad_cls and superclass[n] not in bad_sup]
+
+
+def primary_gate(
+    primary: dict, control_diff: dict, orig_retain_drop: float,
+    min_nr: float = 5.0, max_orig_drop: float = 5.0,
+) -> dict:
+    """Preregistered gate of the pruning pilot (PREREGISTRATION_PRUNING.md, Section 6).
+
+    primary: NR estimate (point, lo, hi) of the primary arm at the primary rate.
+    control_diff: estimate of NR(primary arm) - NR(control arm) at the same rate.
+    orig_retain_drop: retained-accuracy loss of the Original under the primary arm (points).
+    """
+    checks = {
+        "nr_at_least_min": primary["point"] >= min_nr,
+        "nr_ci_excludes_0": primary["lo"] > 0,
+        "beats_control_ci_excludes_0": control_diff["lo"] > 0,
+        "original_drop_ok": orig_retain_drop <= max_orig_drop,
+    }
+    if all(checks.values()):
+        verdict = "GO"
+    elif checks["nr_ci_excludes_0"] and checks["original_drop_ok"]:
+        verdict = "BORDERLINE"
+    else:
+        verdict = "NO-GO"
+    return {"verdict": verdict, "checks": checks}
+
+
 def pilot_gate(rows: Sequence[dict], max_orig_drop: float = 5.0, min_nr: float = 5.0) -> dict:
     """Apply the preregistered pilot go rule.
 

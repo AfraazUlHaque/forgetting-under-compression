@@ -221,3 +221,30 @@ nahi bana sakte. Naya sawaal = naya preregistration + naya data (doosre seeds/cl
 ### Exercise
 README table mein ToMe r=12 ki row dekho: NR -7, CI [-12, -2]. CI mein 0 kyun nahi hai, aur iska
 matlab "recovery nahi hua" se zyada strong kyun hai? (Hint: poora interval zero se neeche hai.)
+
+## Phase 4b — Pruning pilot ka preregistration (2026-12-24)
+
+### Kya badla aur kyun
+ToMe pilot mein attention pruning ne bhoola hua class wapas laaya tha — lekin wo sirf ek "lead" tha.
+Author ne decide kiya ki pruning ab primary sawaal hoga. Iske liye pehle `PREREGISTRATION_PRUNING.md`
+likha aur commit kiya, *koi bhi naya run karne se pehle*. Usmein pehle se fix hai: hypothesis, primary
+number (unlearned RL model, `prune`, r = 8), statistics, aur gate rule.
+
+### Naya data kyun?
+Jis data ne idea diya, usi data se idea "prove" karna circular hai. Isliye:
+- seeds 1 aur 2 (seed 0 purane pilot ka tha),
+- `palm_tree`, `lobster` aur poora *trees* superclass bahar — naye classes same automatic rule se.
+
+### Naya control: random pruning
+Agar attention pruning X ko wapas laata hai, to sawaal hai: kya *koi bhi* tokens hatane se aisa hota
+hai? `random_prune` utne hi tokens random tareeke se hatata hai. H2 kehta hai: NR(prune) − NR(random
+prune) > 0. Agar dono barabar hain, to "attention" wali baat galat hai — sirf tokens kam hona kaafi hai.
+
+### Gate kaise kaam karta hai
+GO tabhi jab chaaron sach hon: NR ≥ 5 points, NR ka 95% CI zero se upar, random pruning se difference
+ka CI zero se upar, aur Original model 5 points se zyada retained accuracy na khoye. Code:
+`src/decisions.py::primary_gate`, tests `tests/test_pure.py` mein.
+
+### Exercise
+Socho: agar result aaye "NR = +8, CI [+2, +14], lekin prune − random_prune = +1, CI [−4, +6]", to
+verdict kya hoga aur paper mein kya likhoge? (Hint: Section 6 ka BORDERLINE case.)

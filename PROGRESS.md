@@ -12,6 +12,7 @@ Resume point for any new session. Updated after each phase.
 | CPU smoke run | See "Smoke run" below. |
 | 4 Pilot + gate | **Done. Gate verdict: NO-GO** (preregistered rule). Kaggle Version 3, code 4efa717. Waiting for the author's decision on Phase 5. |
 | 5 Full study | NOT RUN. The gate says stop; the author decides (options below). |
+| 4b Pruning pilot | **Running.** Author chose option 3. PREREGISTRATION_PRUNING.md committed (934694f) before any run; private Kaggle notebook `afraazulhaque/forgetting-compression-pruning-pilot`, Version 1, GPU T4 x2. Seeds 1, 2; 2 new classes; stops at its own gate. |
 | 6 Merge-aware fix | Code done (`--merge-aware`), NOT RUN; only if recovery is confirmed. |
 | 7 Demo | Code done (`demo/app.py`); real models NOT RUN. |
 | 8 Paper + README | Drafts done; every number is generated and currently reads NOT RUN. |
@@ -75,6 +76,15 @@ The preregistered gate is NO-GO for the ToMe hypothesis. Options:
 3. Make attention pruning the new primary question: requires a new, dated preregistration
    (written before any new run), then a fresh pilot on other classes/seeds so the pilot data
    that suggested it is not reused as evidence.
+
+**Decision (2026-12-24): option 3.** What was added for it (commit 934694f):
+- `random_prune` arm (drops random tokens on the same schedule) as the control for H2.
+- Class/superclass exclusions (`exclude_classes`, `exclude_superclasses`) applied before ranking.
+- `primary` block in the config: Holm family and gate follow the declared primary arm.
+- `nr_difference` statistic and `primary_gate` (GO / BORDERLINE / NO-GO), with tests (49 pass).
+- CPU smoke run `configs/smoke_pruning.yaml` passed end to end (outputs in results/smoke_pruning/,
+  never reported).
+- Results of this pilot go to `results/pruning_pilot/`; README block `PRUNING` is generated.
 
 ## Smoke run (2026-12-23/24, laptop CPU, ~45 min)
 

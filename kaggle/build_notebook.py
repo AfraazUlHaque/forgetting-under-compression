@@ -20,8 +20,11 @@ import io
 import json
 import zipfile
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.common import load_config  # noqa: E402
 INCLUDE = ["src", "scripts", "configs", "tests", "requirements.txt", "PREREGISTRATION.md", "PREREGISTRATION_PRUNING.md",
            "README.md", "COMPUTE_LOG.md", "paper/numbers.tex"]
 
@@ -51,6 +54,7 @@ def build(config: str, user: str, resume_dataset: str | None, stage: str | None)
     out.mkdir(parents=True, exist_ok=True)
     resume = f"/kaggle/input/{resume_dataset.split('/')[-1]}" if resume_dataset else ""
     only = f', "--only", "{stage}"' if stage else ""
+    results_dir = load_config(config)["results_dir"]  # e.g. results or results/pruning_pilot
     cells = [
         cell(f"# Forgetting under compression: {name}\nPrivate run. Code is embedded below; see the repo README.", "markdown"),
         cell(f'''
@@ -88,7 +92,7 @@ if RESUME and os.path.isdir(RESUME):
 '''),
         cell(f'''
 subprocess.run([sys.executable, "scripts/run_study.py", "--config", "{config}", "--only", "project"], check=True)
-print(open("results/compute_projection.json").read())
+print(open("{results_dir}/compute_projection.json").read())
 '''),
         cell(f'''
 # A failure here is reported after the outputs are saved (next cell), so a rerun can resume.

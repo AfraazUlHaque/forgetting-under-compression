@@ -106,4 +106,8 @@ GPU use is projected by script before the run and stays within 25 GPU-hours per 
 
 ## Deviations
 
-(none yet)
+- 2026-12-24, Kaggle Version 1: failed after 534.9 s, before any training. All 49 tests passed
+  and the projection ran (0.82 GPU-h for 6 training runs), but the notebook then read
+  `results/compute_projection.json`, while this config writes to `results/pruning_pilot/`.
+  Fix: the notebook builder takes the path from the config's `results_dir`. Code bug only; no
+  change to the design. No result was produced, so nothing was seen.

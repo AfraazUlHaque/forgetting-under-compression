@@ -44,7 +44,7 @@ def fig_net_recovery(s: dict, out: Path, metric: str = "acc", ylabel: str = "Net
             ax.fill_between(xs, lo, hi, color=COLORS[mode], alpha=0.15)
         ax.axhline(0, color="k", lw=0.8)
         ax.set_title(m.replace("unlearned_", "unlearned: "))
-        ax.set_xlabel("merges per layer r  (GMACs: " + ", ".join(f"{s['gmacs'][str(r)]:.2f}" for r in _rates(s)) + ")",
+        ax.set_xlabel("tokens removed per layer r  (GMACs: " + ", ".join(f"{s['gmacs'][str(r)]:.2f}" for r in _rates(s)) + ")",
                       fontsize=8)
         ax.set_ylabel(ylabel)
     axes[0][0].legend(frameon=False)
@@ -69,7 +69,7 @@ def fig_forget_acc(s: dict, out: Path) -> None:
         axes[0][j].set_title(mode)
         axes[0][j].set_ylabel("forget-class test acc (%)")
         axes[1][j].set_ylabel("retained test acc (%)")
-        axes[1][j].set_xlabel("merges per layer r")
+        axes[1][j].set_xlabel("tokens removed per layer r")
     axes[0][0].legend(frameon=False, fontsize=8)
     fig.tight_layout()
     fig.savefig(out, dpi=200)

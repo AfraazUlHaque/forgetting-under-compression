@@ -1,14 +1,27 @@
 # Does Forgetting Survive Compression?
 
-**Machine unlearning vs. token merging in Vision Transformers.** A ViT is made to forget a
-CIFAR-100 class. Unlearning is usually checked with every token present. This project tests
-whether the forgotten class comes back when the model is made faster at inference by merging
-tokens (ToMe), and compares that against random merging, attention-based token pruning and INT8
-weight quantization.
+**Machine unlearning vs. token reduction in Vision Transformers.** A ViT (DeiT-Tiny) is made to
+forget a CIFAR-100 class. Unlearning is usually checked with every token present. This project
+tests whether the forgotten class comes back when the model is made faster at inference by merging
+tokens (ToMe) or pruning them, with random merging and random pruning as controls at the same
+compute.
 
 Author: Afraaz Ul Haque
 
-## Finding
+## Result in short
+
+<!-- SUMMARY:START -->
+Two preregistered pilots, both **NO-GO**. Token reduction did not bring a forgotten class back.
+
+1. **ToMe pilot** (1 unit: s0_palm_tree). Token merging made the forgotten class look *more* forgotten, not less: net recovery at r = 12 was -7.0 points (95% CI [-12.0, -2.0]). Gate: NO-GO. An exploratory arm, attention pruning, gave +9.0 points (95% CI [+4.0, +15.0]) at r = 8.
+2. **Pruning pilot** (4 new units: s1_butterfly, s1_road, s2_butterfly, s2_road). That lead, preregistered as the primary question, did not replicate: +1.0 points (95% CI [-1.5, +3.8]) at r = 8. Attention pruning did beat random pruning (+3.8 points, CI [+0.8, +7.2]), but the gap comes from random pruning *lowering* the unlearned model's leftover accuracy on X (-2.8 points (95% CI [-6.5, +0.8])), not from X coming back. Gate: NO-GO.
+
+Neither single-unit effect from pilot 1 survived pilot 2 (ToMe r = 12: +0.2 points (95% CI [-2.5, +3.2])). Image-level intervals from one (seed, class) unit understated the uncertainty. Paper: [paper/main.pdf](paper/main.pdf).
+<!-- SUMMARY:END -->
+
+![Pruning pilot: net recovery vs. tokens removed](figures/pruning_pilot_net_recovery_acc.png)
+
+## ToMe pilot
 
 <!-- RESULTS:START -->
 Source: `results/summary_pilot.json` (1 unit(s): s0_palm_tree; bootstrap: image-level paired; Holm over 4 ToMe accuracy tests (methods x r)).
@@ -94,19 +107,37 @@ this README, the demo or the paper is typed by hand.
 
 ## What is new
 
-- First test of inference-time **token reduction** as a way to undo class unlearning in ViTs
-  (prior work on compression undoing unlearning studies weight quantization in LLMs; see
-  [RELATED_WORK.md](RELATED_WORK.md)).
-- **Net recovery** `NR(r)`: recovery of the unlearned model minus that of a Retrained model at the
-  same merge rate, so ordinary compression damage cancels out.
-- Three token-reduction families at identical token counts: similarity merging (ToMe),
-  random merging (control) and attention pruning; plus INT8 as a bridge to the LLM literature.
-- **Compression as an attack:** a search over per-layer merge schedules (same total compute) for
-  the one that brings X back most, chosen on validation and scored on test.
-- **Mechanism metrics:** linear probe for X at every merge rate, loss-based membership inference
-  and "drift back to Original" of the features.
-- **Merge-aware unlearning** (sample r during unlearning) as the fix, tested on unseen r.
-- ToMe re-implemented from scratch and unit-tested to match the official code numerically.
+- A test of inference-time **token reduction** as a way to undo class unlearning in ViTs. Prior
+  work on compression undoing unlearning studies weight quantization in LLMs; we found no prior
+  test of token reduction (see [RELATED_WORK.md](RELATED_WORK.md)).
+- **Net recovery** `NR(r)`: change in the unlearned model's forget accuracy minus that of a
+  Retrained model at the same rate, so ordinary compression damage cancels out.
+- Four token-reduction arms at identical token counts: ToMe, random merging, attention pruning and
+  random pruning (each learned method has its own random control).
+- **Two preregistrations, run in sequence.** An exploratory lead from pilot 1 became the primary,
+  preregistered question of pilot 2 on fresh seeds and classes, and failed to replicate. Both
+  preregistrations, their dated Deviations and every failed notebook version are in the repo.
+- **Compression as an attack** (ToMe pilot, exploratory): a search over per-layer merge schedules at
+  the same total compute for the one that brings X back most, chosen on validation, scored on test.
+- **Mechanism metrics:** linear probe for X at every rate, loss-based membership inference and
+  feature "drift back to Original".
+- ToMe re-implemented from scratch and unit-tested against the official code.
+- Every number in this README and the paper is generated from `results/**/*.json`;
+  `scripts/check_paper.py` fails if the paper contains a typed result.
+
+**NOT RUN:** the full study, gradient-ascent unlearning and the merge-aware unlearning fix. All were
+conditional on a GO gate, and both gates said NO-GO. The demo's real models are NOT RUN locally
+(checkpoints stayed in the Kaggle output).
+
+## Paper
+
+[paper/main.pdf](paper/main.pdf), built from [paper/main.tex](paper/main.tex) with Tectonic. Rebuild:
+
+```bash
+python scripts/make_report.py      # paper/numbers.tex, paper/table_*.tex, README blocks
+python scripts/check_paper.py      # fails on undefined macros or typed numbers
+cd paper && tectonic main.tex
+```
 
 ## Quick start
 
@@ -135,11 +166,12 @@ kaggle/    notebook builder and metadata for private Kaggle GPU runs
 tests/     unit and data-integrity tests
 results/   JSON results, run manifest; results/smoke/ is never reported
 demo/      Gradio app (CPU): merge-rate slider, Original vs Unlearned vs Retrained
-paper/     LaTeX draft; numbers.tex is generated
+paper/     LaTeX paper and PDF; numbers.tex and table_*.tex are generated
 docs/      LEARN.md (Hinglish study notes)
 ```
 
-Design and decision rules were fixed in [PREREGISTRATION.md](PREREGISTRATION.md) before any GPU run.
+Design and decision rules were fixed in [PREREGISTRATION.md](PREREGISTRATION.md) before any GPU run,
+and in [PREREGISTRATION_PRUNING.md](PREREGISTRATION_PRUNING.md) before the pruning pilot.
 
 ## Limitations
 
@@ -148,4 +180,5 @@ Design and decision rules were fixed in [PREREGISTRATION.md](PREREGISTRATION.md)
   "never seen" X, only one never trained on X's CIFAR-100 label.
 - Retrained keeps a 100-way head but never sees label X, so its forget accuracy can stay near 0
   at every r; this makes accuracy a weak control, which is why margins and probes are reported.
-- One architecture family (DeiT) and one dataset.
+- One architecture family (DeiT) and one dataset; few (seed, class) units across both pilots.
+- The per-image evaluation files stayed in the Kaggle output; the summaries were computed from them there.

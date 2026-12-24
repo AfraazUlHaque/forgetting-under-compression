@@ -269,3 +269,32 @@ mein "maine apne hi lead ko honestly test kiya" ek strong cheez hai.
 Figure `figures/pruning_pilot_net_recovery_acc.png` dekho. SalUn ke liye random pruning aur random
 merging dono NR ko bahut negative kyun karte hain? (Hint: SalUn model ki X accuracy r = 0 par
 25% hai, Retrained ki 0% — kis model ke paas girne ke liye jagah hai?)
+
+## Phase 8: Dono pilots ka write-up (2026-12-24)
+
+### Kya kiya
+- Paper (`paper/main.tex`) ab do preregistered pilots ki kahani hai: pehla ToMe pilot (NO-GO), phir
+  uske exploratory "lead" (attention pruning) ka naya preregistered test (wo bhi NO-GO).
+- Paper mein ek bhi number haath se nahi likha. `scripts/make_report.py` dono summary JSON padh kar
+  `paper/numbers.tex` mein macros banata hai (jaise `\ppPruneRlEight` = pruning pilot, attention
+  pruning, RL, r = 8) aur dono NR tables (`paper/table_tp.tex`, `paper/table_pp.tex`) bhi khud banata
+  hai. LaTeX macro ke naam mein digit nahi aa sakta, isliye "Eight", "Sixteen" likha.
+- `scripts/check_paper.py` ek chowkidar hai: agar paper mein koi macro undefined ho ya prose mein koi
+  number typed ho, to fail karta hai.
+- PDF Tectonic se bana (ek chhota LaTeX engine, jo zaroorat ke packages khud download karta hai).
+
+### Negative result kaise likhte hain
+1. Pehle saaf bolo kya test kiya aur gate ne kya kaha. Result ko "almost significant" jaise shabdon se
+   sajao mat.
+2. Jo exploratory tha usse exploratory hi bolo. r = 16 wala pruning curve ek "open lead" hai, finding nahi.
+3. Batao ki pehla lead kyun dhokha de gaya: ek hi (seed, class) unit par image-level bootstrap sirf
+   test images ka shor naapta hai, seed/class badalne ka shor nahi. Do-level bootstrap (units, phir
+   images) zyada imaandaar CI deta hai.
+4. "Floor effect" samjhao: Retrained ki X accuracy hamesha 0 hai, isliye NR neeche sirf utna ja sakta
+   hai jitni unlearned model mein bachi hui X accuracy hai.
+
+### Exercise
+Paper ka Table 1 aur Table 2 saath rakho. ToMe pilot mein attention pruning ka r = 8 CI
+[+4, +15] tha, pruning pilot mein [-1.5, +3.8]. Dono CIs overlap nahi karte. Iska matlab kya hai —
+pehla CI galat tha, ya wo kisi aur sawaal ka jawab de raha tha? (Hint: pehla CI kis cheez ko
+resample karta hai?)

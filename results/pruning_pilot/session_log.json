@@ -1,0 +1,10 @@
+[
+  {
+    "config": "pruning_pilot",
+    "stage": "all",
+    "gpus": 2,
+    "gpu_name": "Tesla T4",
+    "wall_hours": 1.2078783471716774,
+    "finished": "2026-12-24T03:28:05"
+  }
+]

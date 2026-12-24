@@ -248,3 +248,24 @@ ka CI zero se upar, aur Original model 5 points se zyada retained accuracy na kh
 ### Exercise
 Socho: agar result aaye "NR = +8, CI [+2, +14], lekin prune − random_prune = +1, CI [−4, +6]", to
 verdict kya hoga aur paper mein kya likhoge? (Hint: Section 6 ka BORDERLINE case.)
+
+### Pruning pilot ka result (2026-12-24)
+Numbers README ke `PRUNING` block mein hain (script ne `results/pruning_pilot/` se banaye).
+- Primary test (RL, attention pruning, r = 8): NR lagbhag +1 point, aur 95% CI mein 0 hai.
+  Gate ne **NO-GO** diya. Matlab: pichhle pilot ka "+9 point" lead naye seeds/classes par wapas
+  nahi aaya.
+- Random pruning se compare kiya to attention pruning "behtar" dikha — lekin dhyaan se: random
+  pruning ne unlearned model ki X accuracy ko Retrained se zyada *giraya*. Attention pruning ne X
+  ko wapas nahi laaya; bas utna nahi giraya. Isliye sirf H2 pass hona kaafi nahi tha.
+- r = 16 par RL curve upar jaata dikhta hai, lekin CI 0 ko touch karta hai aur ye pehle se test
+  nahi tha. Ye phir ek naya "lead" hai, finding nahi.
+
+### Seekhne wali baat
+Ek seed par jo dikha (lead), wo naye data par aksar chhota ho jaata hai ya gayab ho jaata hai.
+Isi liye preregistration + fresh data zaroori hai. Negative result bhi result hai — aur portfolio
+mein "maine apne hi lead ko honestly test kiya" ek strong cheez hai.
+
+### Exercise
+Figure `figures/pruning_pilot_net_recovery_acc.png` dekho. SalUn ke liye random pruning aur random
+merging dono NR ko bahut negative kyun karte hain? (Hint: SalUn model ki X accuracy r = 0 par
+25% hai, Retrained ki 0% — kis model ke paas girne ke liye jagah hai?)

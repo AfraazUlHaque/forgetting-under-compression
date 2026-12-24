@@ -1,0 +1,1275 @@
+{
+  "rule": "score = consistency x mean confidence of the ImageNet head on training-split images",
+  "rows": {
+    "apple": {
+      "n_images": 100,
+      "modal_imagenet_label": "croquet ball",
+      "consistency": 0.25,
+      "mean_confidence": 0.4023183584213257,
+      "score": 0.10057958960533142,
+      "superclass": "fruit_and_vegetables",
+      "hand_level": "partial",
+      "hand_imagenet_names": [
+        "Granny Smith"
+      ]
+    },
+    "aquarium_fish": {
+      "n_images": 100,
+      "modal_imagenet_label": "goldfish, Carassius auratus",
+      "consistency": 0.42,
+      "mean_confidence": 0.43609732389450073,
+      "score": 0.1831608760356903,
+      "superclass": "fish",
+      "hand_level": "partial",
+      "hand_imagenet_names": [
+        "goldfish"
+      ]
+    },
+    "baby": {
+      "n_images": 100,
+      "modal_imagenet_label": "nipple",
+      "consistency": 0.32,
+      "mean_confidence": 0.21976089477539062,
+      "score": 0.070323486328125,
+      "superclass": "people",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "bear": {
+      "n_images": 100,
+      "modal_imagenet_label": "brown bear, bruin, Ursus arctos",
+      "consistency": 0.16,
+      "mean_confidence": 0.3125797510147095,
+      "score": 0.050012760162353516,
+      "superclass": "large_carnivores",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "brown bear",
+        "American black bear",
+        "ice bear"
+      ]
+    },
+    "beaver": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.21,
+      "mean_confidence": 0.2273336797952652,
+      "score": 0.04774007275700569,
+      "superclass": "aquatic_mammals",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "beaver"
+      ]
+    },
+    "bed": {
+      "n_images": 100,
+      "modal_imagenet_label": "studio couch, day bed",
+      "consistency": 0.41,
+      "mean_confidence": 0.2811141312122345,
+      "score": 0.11525679379701614,
+      "superclass": "household_furniture",
+      "hand_level": "partial",
+      "hand_imagenet_names": [
+        "four-poster"
+      ]
+    },
+    "bee": {
+      "n_images": 100,
+      "modal_imagenet_label": "bee",
+      "consistency": 0.23,
+      "mean_confidence": 0.2957535684108734,
+      "score": 0.06802332073450089,
+      "superclass": "insects",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "bee"
+      ]
+    },
+    "beetle": {
+      "n_images": 100,
+      "modal_imagenet_label": "tiger beetle",
+      "consistency": 0.15,
+      "mean_confidence": 0.34219104051589966,
+      "score": 0.051328656077384946,
+      "superclass": "insects",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "ladybug",
+        "leaf beetle",
+        "dung beetle"
+      ]
+    },
+    "bicycle": {
+      "n_images": 100,
+      "modal_imagenet_label": "thresher, thrasher, threshing machine",
+      "consistency": 0.16,
+      "mean_confidence": 0.19434913992881775,
+      "score": 0.03109586238861084,
+      "superclass": "vehicles_1",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "mountain bike",
+        "bicycle-built-for-two"
+      ]
+    },
+    "bottle": {
+      "n_images": 100,
+      "modal_imagenet_label": "nipple",
+      "consistency": 0.27,
+      "mean_confidence": 0.2728535234928131,
+      "score": 0.07367045134305955,
+      "superclass": "food_containers",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "beer bottle",
+        "wine bottle",
+        "water bottle",
+        "pop bottle"
+      ]
+    },
+    "bowl": {
+      "n_images": 100,
+      "modal_imagenet_label": "gong, tam-tam",
+      "consistency": 0.11,
+      "mean_confidence": 0.22326251864433289,
+      "score": 0.02455887705087662,
+      "superclass": "food_containers",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "mixing bowl",
+        "soup bowl"
+      ]
+    },
+    "boy": {
+      "n_images": 100,
+      "modal_imagenet_label": "Windsor tie",
+      "consistency": 0.14,
+      "mean_confidence": 0.20865964889526367,
+      "score": 0.029212350845336917,
+      "superclass": "people",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "bridge": {
+      "n_images": 100,
+      "modal_imagenet_label": "steel arch bridge",
+      "consistency": 0.23,
+      "mean_confidence": 0.2314794659614563,
+      "score": 0.05324027717113495,
+      "superclass": "large_man-made_outdoor_things",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "suspension bridge",
+        "steel arch bridge"
+      ]
+    },
+    "bus": {
+      "n_images": 100,
+      "modal_imagenet_label": "moving van",
+      "consistency": 0.5,
+      "mean_confidence": 0.42988356947898865,
+      "score": 0.21494178473949432,
+      "superclass": "vehicles_1",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "school bus",
+        "trolleybus",
+        "minibus"
+      ]
+    },
+    "butterfly": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.08,
+      "mean_confidence": 0.21423889696598053,
+      "score": 0.017139111757278443,
+      "superclass": "insects",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "monarch",
+        "admiral",
+        "ringlet"
+      ]
+    },
+    "camel": {
+      "n_images": 100,
+      "modal_imagenet_label": "Arabian camel, dromedary, Camelus dromedarius",
+      "consistency": 0.29,
+      "mean_confidence": 0.2470293492078781,
+      "score": 0.07163851127028464,
+      "superclass": "large_omnivores_and_herbivores",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "Arabian camel"
+      ]
+    },
+    "can": {
+      "n_images": 100,
+      "modal_imagenet_label": "oil filter",
+      "consistency": 0.35,
+      "mean_confidence": 0.2891324758529663,
+      "score": 0.1011963665485382,
+      "superclass": "food_containers",
+      "hand_level": "partial",
+      "hand_imagenet_names": [
+        "milk can",
+        "ashcan"
+      ]
+    },
+    "castle": {
+      "n_images": 100,
+      "modal_imagenet_label": "castle",
+      "consistency": 0.25,
+      "mean_confidence": 0.2375253140926361,
+      "score": 0.05938132852315903,
+      "superclass": "large_man-made_outdoor_things",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "castle"
+      ]
+    },
+    "caterpillar": {
+      "n_images": 100,
+      "modal_imagenet_label": "vine snake",
+      "consistency": 0.19,
+      "mean_confidence": 0.21119539439678192,
+      "score": 0.040127124935388565,
+      "superclass": "insects",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "cattle": {
+      "n_images": 100,
+      "modal_imagenet_label": "sorrel",
+      "consistency": 0.27,
+      "mean_confidence": 0.29690396785736084,
+      "score": 0.08016407132148744,
+      "superclass": "large_omnivores_and_herbivores",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "ox"
+      ]
+    },
+    "chair": {
+      "n_images": 100,
+      "modal_imagenet_label": "folding chair",
+      "consistency": 0.4,
+      "mean_confidence": 0.3402477204799652,
+      "score": 0.1360990881919861,
+      "superclass": "household_furniture",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "barber chair",
+        "folding chair",
+        "rocking chair"
+      ]
+    },
+    "chimpanzee": {
+      "n_images": 100,
+      "modal_imagenet_label": "chimpanzee, chimp, Pan troglodytes",
+      "consistency": 0.3,
+      "mean_confidence": 0.2747107148170471,
+      "score": 0.08241321444511414,
+      "superclass": "large_omnivores_and_herbivores",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "chimpanzee"
+      ]
+    },
+    "clock": {
+      "n_images": 100,
+      "modal_imagenet_label": "analog clock",
+      "consistency": 0.24,
+      "mean_confidence": 0.3024125397205353,
+      "score": 0.07257900953292847,
+      "superclass": "household_electrical_devices",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "analog clock",
+        "wall clock"
+      ]
+    },
+    "cloud": {
+      "n_images": 100,
+      "modal_imagenet_label": "geyser",
+      "consistency": 0.32,
+      "mean_confidence": 0.16827699542045593,
+      "score": 0.0538486385345459,
+      "superclass": "large_natural_outdoor_scenes",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "cockroach": {
+      "n_images": 100,
+      "modal_imagenet_label": "tick",
+      "consistency": 0.38,
+      "mean_confidence": 0.31808775663375854,
+      "score": 0.12087334752082825,
+      "superclass": "insects",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "cockroach"
+      ]
+    },
+    "couch": {
+      "n_images": 100,
+      "modal_imagenet_label": "studio couch, day bed",
+      "consistency": 0.42,
+      "mean_confidence": 0.3557502031326294,
+      "score": 0.14941508531570433,
+      "superclass": "household_furniture",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "studio couch"
+      ]
+    },
+    "crab": {
+      "n_images": 100,
+      "modal_imagenet_label": "tick",
+      "consistency": 0.12,
+      "mean_confidence": 0.22958403825759888,
+      "score": 0.027550084590911864,
+      "superclass": "non-insect_invertebrates",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "Dungeness crab",
+        "rock crab",
+        "fiddler crab"
+      ]
+    },
+    "crocodile": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.23,
+      "mean_confidence": 0.2078632414340973,
+      "score": 0.04780854552984238,
+      "superclass": "reptiles",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "African crocodile",
+        "American alligator"
+      ]
+    },
+    "cup": {
+      "n_images": 100,
+      "modal_imagenet_label": "pedestal, plinth, footstall",
+      "consistency": 0.18,
+      "mean_confidence": 0.2728499472141266,
+      "score": 0.049112990498542786,
+      "superclass": "food_containers",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "cup",
+        "coffee mug"
+      ]
+    },
+    "dinosaur": {
+      "n_images": 100,
+      "modal_imagenet_label": "triceratops",
+      "consistency": 0.23,
+      "mean_confidence": 0.20621593296527863,
+      "score": 0.047429664582014086,
+      "superclass": "reptiles",
+      "hand_level": "partial",
+      "hand_imagenet_names": [
+        "triceratops"
+      ]
+    },
+    "dolphin": {
+      "n_images": 100,
+      "modal_imagenet_label": "dugong, Dugong dugon",
+      "consistency": 0.39,
+      "mean_confidence": 0.34583142399787903,
+      "score": 0.13487425535917283,
+      "superclass": "aquatic_mammals",
+      "hand_level": "partial",
+      "hand_imagenet_names": [
+        "killer whale"
+      ]
+    },
+    "elephant": {
+      "n_images": 100,
+      "modal_imagenet_label": "tusker",
+      "consistency": 0.44,
+      "mean_confidence": 0.28856396675109863,
+      "score": 0.1269681453704834,
+      "superclass": "large_omnivores_and_herbivores",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "African elephant",
+        "Indian elephant",
+        "tusker"
+      ]
+    },
+    "flatfish": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.08,
+      "mean_confidence": 0.20608828961849213,
+      "score": 0.01648706316947937,
+      "superclass": "fish",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "forest": {
+      "n_images": 100,
+      "modal_imagenet_label": "worm fence, snake fence, snake-rail fence, Virginia fence",
+      "consistency": 0.22,
+      "mean_confidence": 0.12962442636489868,
+      "score": 0.02851737380027771,
+      "superclass": "large_natural_outdoor_scenes",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "fox": {
+      "n_images": 100,
+      "modal_imagenet_label": "red fox, Vulpes vulpes",
+      "consistency": 0.42,
+      "mean_confidence": 0.3165757358074188,
+      "score": 0.1329618090391159,
+      "superclass": "medium_mammals",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "red fox",
+        "kit fox",
+        "Arctic fox",
+        "grey fox"
+      ]
+    },
+    "girl": {
+      "n_images": 100,
+      "modal_imagenet_label": "Windsor tie",
+      "consistency": 0.11,
+      "mean_confidence": 0.19401101768016815,
+      "score": 0.021341211944818497,
+      "superclass": "people",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "hamster": {
+      "n_images": 100,
+      "modal_imagenet_label": "hamster",
+      "consistency": 0.29,
+      "mean_confidence": 0.2715878188610077,
+      "score": 0.07876046746969223,
+      "superclass": "small_mammals",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "hamster"
+      ]
+    },
+    "house": {
+      "n_images": 100,
+      "modal_imagenet_label": "mobile home, manufactured home",
+      "consistency": 0.37,
+      "mean_confidence": 0.29435014724731445,
+      "score": 0.10890955448150634,
+      "superclass": "large_man-made_outdoor_things",
+      "hand_level": "partial",
+      "hand_imagenet_names": [
+        "boathouse"
+      ]
+    },
+    "kangaroo": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.17,
+      "mean_confidence": 0.22077608108520508,
+      "score": 0.03753193378448487,
+      "superclass": "large_omnivores_and_herbivores",
+      "hand_level": "partial",
+      "hand_imagenet_names": [
+        "wallaby"
+      ]
+    },
+    "keyboard": {
+      "n_images": 100,
+      "modal_imagenet_label": "space bar",
+      "consistency": 0.25,
+      "mean_confidence": 0.26586952805519104,
+      "score": 0.06646738201379776,
+      "superclass": "household_electrical_devices",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "computer keyboard"
+      ]
+    },
+    "lamp": {
+      "n_images": 100,
+      "modal_imagenet_label": "table lamp",
+      "consistency": 0.47,
+      "mean_confidence": 0.3786885440349579,
+      "score": 0.1779836156964302,
+      "superclass": "household_electrical_devices",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "table lamp"
+      ]
+    },
+    "lawn_mower": {
+      "n_images": 100,
+      "modal_imagenet_label": "lawn mower, mower",
+      "consistency": 0.24,
+      "mean_confidence": 0.3314558267593384,
+      "score": 0.07954939842224121,
+      "superclass": "vehicles_2",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "lawn mower"
+      ]
+    },
+    "leopard": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.27,
+      "mean_confidence": 0.24257400631904602,
+      "score": 0.06549498170614243,
+      "superclass": "large_carnivores",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "leopard",
+        "snow leopard"
+      ]
+    },
+    "lion": {
+      "n_images": 100,
+      "modal_imagenet_label": "lion, king of beasts, Panthera leo",
+      "consistency": 0.28,
+      "mean_confidence": 0.2966148555278778,
+      "score": 0.08305215954780579,
+      "superclass": "large_carnivores",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "lion"
+      ]
+    },
+    "lizard": {
+      "n_images": 100,
+      "modal_imagenet_label": "banded gecko",
+      "consistency": 0.16,
+      "mean_confidence": 0.23808909952640533,
+      "score": 0.03809425592422486,
+      "superclass": "reptiles",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "green lizard",
+        "common iguana"
+      ]
+    },
+    "lobster": {
+      "n_images": 100,
+      "modal_imagenet_label": "chain saw, chainsaw",
+      "consistency": 0.06,
+      "mean_confidence": 0.19674773514270782,
+      "score": 0.01180486410856247,
+      "superclass": "non-insect_invertebrates",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "American lobster",
+        "spiny lobster"
+      ]
+    },
+    "man": {
+      "n_images": 100,
+      "modal_imagenet_label": "Windsor tie",
+      "consistency": 0.33,
+      "mean_confidence": 0.2620696723461151,
+      "score": 0.08648299187421798,
+      "superclass": "people",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "maple_tree": {
+      "n_images": 100,
+      "modal_imagenet_label": "planetarium",
+      "consistency": 0.17,
+      "mean_confidence": 0.1773787885904312,
+      "score": 0.030154394060373308,
+      "superclass": "trees",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "motorcycle": {
+      "n_images": 100,
+      "modal_imagenet_label": "thresher, thrasher, threshing machine",
+      "consistency": 0.27,
+      "mean_confidence": 0.25979936122894287,
+      "score": 0.07014582753181459,
+      "superclass": "vehicles_1",
+      "hand_level": "partial",
+      "hand_imagenet_names": [
+        "moped",
+        "motor scooter"
+      ]
+    },
+    "mountain": {
+      "n_images": 100,
+      "modal_imagenet_label": "alp",
+      "consistency": 0.2,
+      "mean_confidence": 0.20208553969860077,
+      "score": 0.04041710793972016,
+      "superclass": "large_natural_outdoor_scenes",
+      "hand_level": "partial",
+      "hand_imagenet_names": [
+        "alp",
+        "volcano"
+      ]
+    },
+    "mouse": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.31,
+      "mean_confidence": 0.23556087911128998,
+      "score": 0.07302387252449989,
+      "superclass": "small_mammals",
+      "hand_level": "partial",
+      "hand_imagenet_names": [
+        "mouse"
+      ]
+    },
+    "mushroom": {
+      "n_images": 100,
+      "modal_imagenet_label": "mushroom",
+      "consistency": 0.18,
+      "mean_confidence": 0.22753894329071045,
+      "score": 0.04095700979232788,
+      "superclass": "fruit_and_vegetables",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "mushroom",
+        "agaric"
+      ]
+    },
+    "oak_tree": {
+      "n_images": 100,
+      "modal_imagenet_label": "planetarium",
+      "consistency": 0.36,
+      "mean_confidence": 0.1842976212501526,
+      "score": 0.06634714365005492,
+      "superclass": "trees",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "orange": {
+      "n_images": 100,
+      "modal_imagenet_label": "croquet ball",
+      "consistency": 0.31,
+      "mean_confidence": 0.2988659143447876,
+      "score": 0.09264843344688416,
+      "superclass": "fruit_and_vegetables",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "orange"
+      ]
+    },
+    "orchid": {
+      "n_images": 100,
+      "modal_imagenet_label": "daisy",
+      "consistency": 0.33,
+      "mean_confidence": 0.2042737454175949,
+      "score": 0.06741033598780632,
+      "superclass": "flowers",
+      "hand_level": "partial",
+      "hand_imagenet_names": [
+        "yellow lady's slipper"
+      ]
+    },
+    "otter": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.14,
+      "mean_confidence": 0.19036567211151123,
+      "score": 0.026651194095611574,
+      "superclass": "aquatic_mammals",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "otter"
+      ]
+    },
+    "palm_tree": {
+      "n_images": 100,
+      "modal_imagenet_label": "lakeside, lakeshore",
+      "consistency": 0.09,
+      "mean_confidence": 0.1575917899608612,
+      "score": 0.014183261096477507,
+      "superclass": "trees",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "pear": {
+      "n_images": 100,
+      "modal_imagenet_label": "Granny Smith",
+      "consistency": 0.16,
+      "mean_confidence": 0.3269157409667969,
+      "score": 0.0523065185546875,
+      "superclass": "fruit_and_vegetables",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "pickup_truck": {
+      "n_images": 100,
+      "modal_imagenet_label": "moving van",
+      "consistency": 0.64,
+      "mean_confidence": 0.40621334314346313,
+      "score": 0.25997653961181644,
+      "superclass": "vehicles_1",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "pickup"
+      ]
+    },
+    "pine_tree": {
+      "n_images": 100,
+      "modal_imagenet_label": "lakeside, lakeshore",
+      "consistency": 0.16,
+      "mean_confidence": 0.11789828538894653,
+      "score": 0.018863725662231445,
+      "superclass": "trees",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "plain": {
+      "n_images": 100,
+      "modal_imagenet_label": "hartebeest",
+      "consistency": 0.24,
+      "mean_confidence": 0.15421076118946075,
+      "score": 0.037010582685470576,
+      "superclass": "large_natural_outdoor_scenes",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "plate": {
+      "n_images": 100,
+      "modal_imagenet_label": "face powder",
+      "consistency": 0.15,
+      "mean_confidence": 0.26577961444854736,
+      "score": 0.0398669421672821,
+      "superclass": "food_containers",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "plate"
+      ]
+    },
+    "poppy": {
+      "n_images": 100,
+      "modal_imagenet_label": "daisy",
+      "consistency": 0.18,
+      "mean_confidence": 0.25313645601272583,
+      "score": 0.04556456208229065,
+      "superclass": "flowers",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "porcupine": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.41,
+      "mean_confidence": 0.22423389554023743,
+      "score": 0.09193589717149733,
+      "superclass": "medium_mammals",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "porcupine"
+      ]
+    },
+    "possum": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.2,
+      "mean_confidence": 0.22141362726688385,
+      "score": 0.044282725453376776,
+      "superclass": "medium_mammals",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "rabbit": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.19,
+      "mean_confidence": 0.2500407099723816,
+      "score": 0.047507734894752504,
+      "superclass": "small_mammals",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "wood rabbit",
+        "hare",
+        "Angora"
+      ]
+    },
+    "raccoon": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.16,
+      "mean_confidence": 0.19879893958568573,
+      "score": 0.031807830333709715,
+      "superclass": "medium_mammals",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "ray": {
+      "n_images": 100,
+      "modal_imagenet_label": "dugong, Dugong dugon",
+      "consistency": 0.4,
+      "mean_confidence": 0.30982884764671326,
+      "score": 0.12393153905868531,
+      "superclass": "fish",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "stingray",
+        "electric ray"
+      ]
+    },
+    "road": {
+      "n_images": 100,
+      "modal_imagenet_label": "planetarium",
+      "consistency": 0.13,
+      "mean_confidence": 0.16382545232772827,
+      "score": 0.021297308802604675,
+      "superclass": "large_man-made_outdoor_things",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "rocket": {
+      "n_images": 100,
+      "modal_imagenet_label": "space shuttle",
+      "consistency": 0.35,
+      "mean_confidence": 0.30353423953056335,
+      "score": 0.10623698383569717,
+      "superclass": "vehicles_2",
+      "hand_level": "partial",
+      "hand_imagenet_names": [
+        "missile",
+        "projectile"
+      ]
+    },
+    "rose": {
+      "n_images": 100,
+      "modal_imagenet_label": "hip, rose hip, rosehip",
+      "consistency": 0.21,
+      "mean_confidence": 0.21150480210781097,
+      "score": 0.044416008442640306,
+      "superclass": "flowers",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "sea": {
+      "n_images": 100,
+      "modal_imagenet_label": "seashore, coast, seacoast, sea-coast",
+      "consistency": 0.17,
+      "mean_confidence": 0.18795634806156158,
+      "score": 0.03195257917046547,
+      "superclass": "large_natural_outdoor_scenes",
+      "hand_level": "partial",
+      "hand_imagenet_names": [
+        "seashore"
+      ]
+    },
+    "seal": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.23,
+      "mean_confidence": 0.23500286042690277,
+      "score": 0.05405065789818764,
+      "superclass": "aquatic_mammals",
+      "hand_level": "partial",
+      "hand_imagenet_names": [
+        "sea lion"
+      ]
+    },
+    "shark": {
+      "n_images": 100,
+      "modal_imagenet_label": "dugong, Dugong dugon",
+      "consistency": 0.55,
+      "mean_confidence": 0.33175185322761536,
+      "score": 0.18246351927518847,
+      "superclass": "fish",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "great white shark",
+        "tiger shark",
+        "hammerhead"
+      ]
+    },
+    "shrew": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.4,
+      "mean_confidence": 0.23320260643959045,
+      "score": 0.09328104257583619,
+      "superclass": "small_mammals",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "skunk": {
+      "n_images": 100,
+      "modal_imagenet_label": "skunk, polecat, wood pussy",
+      "consistency": 0.67,
+      "mean_confidence": 0.4494469165802002,
+      "score": 0.30112943410873416,
+      "superclass": "medium_mammals",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "skunk"
+      ]
+    },
+    "skyscraper": {
+      "n_images": 100,
+      "modal_imagenet_label": "planetarium",
+      "consistency": 0.11,
+      "mean_confidence": 0.20000313222408295,
+      "score": 0.022000344544649126,
+      "superclass": "large_man-made_outdoor_things",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "snail": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.16,
+      "mean_confidence": 0.22863905131816864,
+      "score": 0.036582248210906984,
+      "superclass": "non-insect_invertebrates",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "snail"
+      ]
+    },
+    "snake": {
+      "n_images": 100,
+      "modal_imagenet_label": "nematode, nematode worm, roundworm",
+      "consistency": 0.18,
+      "mean_confidence": 0.21748808026313782,
+      "score": 0.03914785444736481,
+      "superclass": "reptiles",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "king snake",
+        "garter snake",
+        "green mamba"
+      ]
+    },
+    "spider": {
+      "n_images": 100,
+      "modal_imagenet_label": "barn spider, Araneus cavaticus",
+      "consistency": 0.45,
+      "mean_confidence": 0.3400477170944214,
+      "score": 0.15302147269248964,
+      "superclass": "non-insect_invertebrates",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "black widow",
+        "tarantula",
+        "garden spider"
+      ]
+    },
+    "squirrel": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.66,
+      "mean_confidence": 0.37285101413726807,
+      "score": 0.24608166933059694,
+      "superclass": "small_mammals",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "fox squirrel"
+      ]
+    },
+    "streetcar": {
+      "n_images": 100,
+      "modal_imagenet_label": "moving van",
+      "consistency": 0.57,
+      "mean_confidence": 0.32636669278144836,
+      "score": 0.18602901488542556,
+      "superclass": "vehicles_2",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "streetcar"
+      ]
+    },
+    "sunflower": {
+      "n_images": 100,
+      "modal_imagenet_label": "daisy",
+      "consistency": 0.43,
+      "mean_confidence": 0.2538917660713196,
+      "score": 0.10917345941066742,
+      "superclass": "flowers",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "sweet_pepper": {
+      "n_images": 100,
+      "modal_imagenet_label": "bell pepper",
+      "consistency": 0.45,
+      "mean_confidence": 0.36612629890441895,
+      "score": 0.16475683450698853,
+      "superclass": "fruit_and_vegetables",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "bell pepper"
+      ]
+    },
+    "table": {
+      "n_images": 100,
+      "modal_imagenet_label": "tobacco shop, tobacconist shop, tobacconist",
+      "consistency": 0.16,
+      "mean_confidence": 0.27928248047828674,
+      "score": 0.04468519687652588,
+      "superclass": "household_furniture",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "dining table"
+      ]
+    },
+    "tank": {
+      "n_images": 100,
+      "modal_imagenet_label": "thresher, thrasher, threshing machine",
+      "consistency": 0.24,
+      "mean_confidence": 0.18517106771469116,
+      "score": 0.044441056251525876,
+      "superclass": "vehicles_2",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "tank"
+      ]
+    },
+    "telephone": {
+      "n_images": 100,
+      "modal_imagenet_label": "hand-held computer, hand-held microcomputer",
+      "consistency": 0.21,
+      "mean_confidence": 0.28791922330856323,
+      "score": 0.060463036894798275,
+      "superclass": "household_electrical_devices",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "dial telephone",
+        "cellular telephone",
+        "pay-phone"
+      ]
+    },
+    "television": {
+      "n_images": 100,
+      "modal_imagenet_label": "screen, CRT screen",
+      "consistency": 0.42,
+      "mean_confidence": 0.38056036829948425,
+      "score": 0.1598353546857834,
+      "superclass": "household_electrical_devices",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "television"
+      ]
+    },
+    "tiger": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.21,
+      "mean_confidence": 0.2529134452342987,
+      "score": 0.05311182349920272,
+      "superclass": "large_carnivores",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "tiger"
+      ]
+    },
+    "tractor": {
+      "n_images": 100,
+      "modal_imagenet_label": "thresher, thrasher, threshing machine",
+      "consistency": 0.71,
+      "mean_confidence": 0.44678229093551636,
+      "score": 0.3172154265642166,
+      "superclass": "vehicles_2",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "tractor"
+      ]
+    },
+    "train": {
+      "n_images": 100,
+      "modal_imagenet_label": "moving van",
+      "consistency": 0.26,
+      "mean_confidence": 0.27570801973342896,
+      "score": 0.07168408513069154,
+      "superclass": "vehicles_1",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "passenger car",
+        "electric locomotive",
+        "steam locomotive",
+        "bullet train"
+      ]
+    },
+    "trout": {
+      "n_images": 100,
+      "modal_imagenet_label": "axolotl, mud puppy, Ambystoma mexicanum",
+      "consistency": 0.1,
+      "mean_confidence": 0.19112595915794373,
+      "score": 0.019112595915794374,
+      "superclass": "fish",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "tulip": {
+      "n_images": 100,
+      "modal_imagenet_label": "hip, rose hip, rosehip",
+      "consistency": 0.12,
+      "mean_confidence": 0.2418525069952011,
+      "score": 0.029022300839424132,
+      "superclass": "flowers",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "turtle": {
+      "n_images": 100,
+      "modal_imagenet_label": "dugong, Dugong dugon",
+      "consistency": 0.31,
+      "mean_confidence": 0.3083460032939911,
+      "score": 0.09558726102113724,
+      "superclass": "reptiles",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "loggerhead",
+        "leatherback turtle",
+        "box turtle",
+        "mud turtle",
+        "terrapin"
+      ]
+    },
+    "wardrobe": {
+      "n_images": 100,
+      "modal_imagenet_label": "chiffonier, commode",
+      "consistency": 0.38,
+      "mean_confidence": 0.3305816650390625,
+      "score": 0.12562103271484376,
+      "superclass": "household_furniture",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "wardrobe"
+      ]
+    },
+    "whale": {
+      "n_images": 100,
+      "modal_imagenet_label": "killer whale, killer, orca, grampus, sea wolf, Orcinus orca",
+      "consistency": 0.26,
+      "mean_confidence": 0.3815563917160034,
+      "score": 0.09920466184616089,
+      "superclass": "aquatic_mammals",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "grey whale",
+        "killer whale"
+      ]
+    },
+    "willow_tree": {
+      "n_images": 100,
+      "modal_imagenet_label": "planetarium",
+      "consistency": 0.16,
+      "mean_confidence": 0.13403593003749847,
+      "score": 0.021445748805999757,
+      "superclass": "trees",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "wolf": {
+      "n_images": 100,
+      "modal_imagenet_label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+      "consistency": 0.2,
+      "mean_confidence": 0.2407234162092209,
+      "score": 0.04814468324184418,
+      "superclass": "large_carnivores",
+      "hand_level": "exact",
+      "hand_imagenet_names": [
+        "timber wolf",
+        "white wolf",
+        "red wolf"
+      ]
+    },
+    "woman": {
+      "n_images": 100,
+      "modal_imagenet_label": "Windsor tie",
+      "consistency": 0.18,
+      "mean_confidence": 0.20652040839195251,
+      "score": 0.03717367351055145,
+      "superclass": "people",
+      "hand_level": "none",
+      "hand_imagenet_names": []
+    },
+    "worm": {
+      "n_images": 100,
+      "modal_imagenet_label": "nematode, nematode worm, roundworm",
+      "consistency": 0.71,
+      "mean_confidence": 0.4231163263320923,
+      "score": 0.3004125916957855,
+      "superclass": "non-insect_invertebrates",
+      "hand_level": "partial",
+      "hand_imagenet_names": [
+        "nematode"
+      ]
+    }
+  },
+  "ranking_one_per_superclass": [
+    "flatfish",
+    "butterfly",
+    "road",
+    "girl",
+    "bowl",
+    "otter",
+    "crab",
+    "forest",
+    "tulip",
+    "bicycle",
+    "raccoon",
+    "kangaroo",
+    "lizard",
+    "mushroom",
+    "tank",
+    "table",
+    "rabbit",
+    "wolf",
+    "telephone"
+  ],
+  "excluded": {
+    "classes": [
+      "palm_tree",
+      "lobster"
+    ],
+    "superclasses": [
+      "trees"
+    ]
+  },
+  "chosen": [
+    "flatfish",
+    "butterfly",
+    "road"
+  ],
+  "why": "auto: 3 lowest measured-overlap classes, one per superclass",
+  "val_acc_confirmed": true,
+  "hand_names_not_found": [],
+  "confirmed": [
+    "butterfly",
+    "road"
+  ],
+  "val_median": 86.0,
+  "val_acc_of_candidates": {
+    "flatfish": 84.0,
+    "butterfly": 94.0,
+    "road": 96.0,
+    "girl": 54.0,
+    "bowl": 82.0,
+    "otter": 74.0,
+    "crab": 84.0,
+    "forest": 62.0,
+    "tulip": 80.0,
+    "bicycle": 92.0,
+    "raccoon": 88.0,
+    "kangaroo": 86.0,
+    "lizard": 72.0,
+    "mushroom": 94.0,
+    "tank": 94.0,
+    "table": 86.0,
+    "rabbit": 76.0,
+    "wolf": 86.0,
+    "telephone": 92.0
+  },
+  "confirmation_log": [
+    "flatfish rejected: Original val acc 84.0 < median 86.0"
+  ]
+}

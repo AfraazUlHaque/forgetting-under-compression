@@ -12,7 +12,7 @@ Resume point for any new session. Updated after each phase.
 | CPU smoke run | See "Smoke run" below. |
 | 4 Pilot + gate | **Done. Gate verdict: NO-GO** (preregistered rule). Kaggle Version 3, code 4efa717. Waiting for the author's decision on Phase 5. |
 | 5 Full study | NOT RUN. The gate says stop; the author decides (options below). |
-| 4b Pruning pilot | **Running.** Author chose option 3. PREREGISTRATION_PRUNING.md committed (934694f) before any run; private Kaggle notebook `afraazulhaque/forgetting-compression-pruning-pilot`, Version 1, GPU T4 x2. Seeds 1, 2; 2 new classes; stops at its own gate. |
+| 4b Pruning pilot | **Done. Gate verdict: NO-GO** (PREREGISTRATION_PRUNING.md, Section 6). Kaggle Version 2, code 55aa03f. Seeds 1, 2; classes butterfly, road. Waiting for the author's decision. |
 | 6 Merge-aware fix | Code done (`--merge-aware`), NOT RUN; only if recovery is confirmed. |
 | 7 Demo | Code done (`demo/app.py`); real models NOT RUN. |
 | 8 Paper + README | Drafts done; every number is generated and currently reads NOT RUN. |
@@ -85,6 +85,27 @@ The preregistered gate is NO-GO for the ToMe hypothesis. Options:
 - CPU smoke run `configs/smoke_pruning.yaml` passed end to end (outputs in results/smoke_pruning/,
   never reported).
 - Results of this pilot go to `results/pruning_pilot/`; README block `PRUNING` is generated.
+
+## Pruning pilot result (2026-12-24) — numbers generated in the README `PRUNING` block
+
+Source: `results/pruning_pilot/summary_pruning_pilot.json` (4 units, two-level bootstrap).
+- Primary (RL unlearning, attention pruning, r = 8): NR +1.0 points, 95% CI [-1.5, +3.75],
+  Holm p = 1.0. The interval includes 0, so the preregistered gate says **NO-GO**.
+- H2 (attention pruning vs random pruning at r = 8): +3.75 points, CI [+0.75, +7.25]. Attention
+  pruning keeps X *more* forgotten-looking than random pruning does, not because it recovers X,
+  but because random pruning lowers X accuracy for the unlearned model relative to Retrained.
+- Exploratory, not tested: the RL prune curve rises with r (r = 16: +7.2, CI [-0.2, +18.5]).
+  SalUn shows no such trend. ToMe stays at about 0 for both methods (replicates the ToMe null).
+- Reading: the +9 point lead from the ToMe pilot (seed 0, palm_tree, r = 8) did not replicate on
+  new seeds and classes at the preregistered rate.
+
+## Next steps after the pruning pilot (author's decision)
+
+1. Stop and write up both pilots honestly: ToMe does not undo unlearning; the attention-pruning
+   lead did not replicate at its preregistered rate. (Recommended.)
+2. Preregister a third study on high pruning rates (r = 16). This is again a lead noticed after
+   seeing data, so it would need new seeds/classes and its own gate (about 1.2 h per 4 units).
+3. Run the full study (more seeds/classes, all methods) anyway as a preregistered null study.
 
 ## Smoke run (2026-12-23/24, laptop CPU, ~45 min)
 

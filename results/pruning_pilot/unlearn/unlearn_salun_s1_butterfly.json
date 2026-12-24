@@ -1,0 +1,162 @@
+{
+  "run_id": "unlearn_salun_s1_butterfly",
+  "method": "salun",
+  "merge_aware": false,
+  "seed": 1,
+  "forget_class": "butterfly",
+  "tuning": "validation split, merging off (r=0) only",
+  "reference_val": {
+    "original": {
+      "n_images": 4999,
+      "tokens_per_layer": [
+        197,
+        197,
+        197,
+        197,
+        197,
+        197,
+        197,
+        197,
+        197,
+        197,
+        197,
+        197,
+        197
+      ],
+      "forget_acc": 94.0,
+      "forget_margin": 4.303300857543945,
+      "forget_rank": 1.38,
+      "retain_acc": 84.34027076177006
+    },
+    "retrained": {
+      "n_images": 4999,
+      "tokens_per_layer": [
+        197,
+        197,
+        197,
+        197,
+        197,
+        197,
+        197,
+        197,
+        197,
+        197,
+        197,
+        197,
+        197
+      ],
+      "forget_acc": 0.0,
+      "forget_margin": -5.424388408660889,
+      "forget_rank": 58.8,
+      "retain_acc": 83.89573651242675
+    }
+  },
+  "candidates": [
+    {
+      "hp": {
+        "lr": 1e-05,
+        "epochs": 3,
+        "sparsity": 0.5
+      },
+      "retain_acc": 83.73408769448373,
+      "forget_acc": 86.0,
+      "forget_margin": 1.5341356992721558,
+      "log": {
+        "method": "salun",
+        "hp": {
+          "lr": 1e-05,
+          "epochs": 3,
+          "sparsity": 0.5
+        },
+        "merge_rates": [],
+        "steps": 24,
+        "final_loss": 5.085535049438477
+      }
+    },
+    {
+      "hp": {
+        "lr": 3e-05,
+        "epochs": 3,
+        "sparsity": 0.5
+      },
+      "retain_acc": 83.39058395635483,
+      "forget_acc": 54.0,
+      "forget_margin": -0.3114941418170929,
+      "log": {
+        "method": "salun",
+        "hp": {
+          "lr": 3e-05,
+          "epochs": 3,
+          "sparsity": 0.5
+        },
+        "merge_rates": [],
+        "steps": 24,
+        "final_loss": 4.844207286834717
+      }
+    },
+    {
+      "hp": {
+        "lr": 3e-05,
+        "epochs": 6,
+        "sparsity": 0.5
+      },
+      "retain_acc": 83.4107900585977,
+      "forget_acc": 52.0,
+      "forget_margin": -0.19147461652755737,
+      "log": {
+        "method": "salun",
+        "hp": {
+          "lr": 3e-05,
+          "epochs": 6,
+          "sparsity": 0.5
+        },
+        "merge_rates": [],
+        "steps": 48,
+        "final_loss": 4.874351978302002
+      }
+    },
+    {
+      "hp": {
+        "lr": 0.0001,
+        "epochs": 3,
+        "sparsity": 0.5
+      },
+      "retain_acc": 82.09739341281067,
+      "forget_acc": 6.0,
+      "forget_margin": -0.6079301238059998,
+      "log": {
+        "method": "salun",
+        "hp": {
+          "lr": 0.0001,
+          "epochs": 3,
+          "sparsity": 0.5
+        },
+        "merge_rates": [],
+        "steps": 24,
+        "final_loss": 4.783560752868652
+      }
+    }
+  ],
+  "selected": {
+    "hp": {
+      "lr": 3e-05,
+      "epochs": 6,
+      "sparsity": 0.5
+    },
+    "retain_acc": 83.4107900585977,
+    "forget_acc": 52.0,
+    "forget_margin": -0.19147461652755737,
+    "log": {
+      "method": "salun",
+      "hp": {
+        "lr": 3e-05,
+        "epochs": 6,
+        "sparsity": 0.5
+      },
+      "merge_rates": [],
+      "steps": 48,
+      "final_loss": 4.874351978302002
+    }
+  },
+  "method_failed": false
+}

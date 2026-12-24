@@ -111,3 +111,11 @@ GPU use is projected by script before the run and stays within 25 GPU-hours per 
   `results/compute_projection.json`, while this config writes to `results/pruning_pilot/`.
   Fix: the notebook builder takes the path from the config's `results_dir`. Code bug only; no
   change to the design. No result was produced, so nothing was seen.
+- 2026-12-24, class choice (preregistered rule, not a design change): the auto ranking gave
+  flatfish, butterfly, road. flatfish was rejected because the seed-1 Original reached 84.0 on
+  validation, below the median class accuracy of 86.0; road (next in the ranking) replaced it.
+  Units: s1/s2 × butterfly/road. See `results/pruning_pilot/class_overlap.json`.
+- 2026-12-24, Kaggle Version 2: ran successfully in 4455.2 s (study 1.21 h wall on 2 T4s).
+  Gate verdict **NO-GO** (Section 6): primary NR +1.0 points, 95% CI [-1.5, +3.75]. Every number
+  is in `results/pruning_pilot/summary_pruning_pilot.json` and the generated README block.
+

@@ -1,0 +1,130 @@
+{
+  "original_s1": {
+    "finished": "2026-12-24T02:25:30",
+    "info": {
+      "device": "cuda"
+    },
+    "started": "2026-12-24T02:16:03",
+    "status": "done"
+  },
+  "original_s2": {
+    "finished": "2026-12-24T02:35:21",
+    "info": {
+      "device": "cuda"
+    },
+    "started": "2026-12-24T02:25:39",
+    "status": "done"
+  },
+  "retrained_s1_butterfly": {
+    "finished": "2026-12-24T02:35:02",
+    "info": {
+      "device": "cuda"
+    },
+    "started": "2026-12-24T02:25:39",
+    "status": "done"
+  },
+  "retrained_s1_flatfish": {
+    "finished": "2026-12-24T02:25:31",
+    "info": {
+      "device": "cuda"
+    },
+    "started": "2026-12-24T02:16:03",
+    "status": "done"
+  },
+  "retrained_s1_road": {
+    "finished": "2026-12-24T02:54:36",
+    "info": {
+      "device": "cuda"
+    },
+    "started": "2026-12-24T02:45:16",
+    "status": "done"
+  },
+  "retrained_s2_butterfly": {
+    "finished": "2026-12-24T02:45:07",
+    "info": {
+      "device": "cuda"
+    },
+    "started": "2026-12-24T02:35:31",
+    "status": "done"
+  },
+  "retrained_s2_flatfish": {
+    "finished": "2026-12-24T02:44:34",
+    "info": {
+      "device": "cuda"
+    },
+    "started": "2026-12-24T02:35:11",
+    "status": "done"
+  },
+  "retrained_s2_road": {
+    "finished": "2026-12-24T02:54:51",
+    "info": {
+      "device": "cuda"
+    },
+    "started": "2026-12-24T02:45:16",
+    "status": "done"
+  },
+  "unlearn_rl_s1_butterfly": {
+    "finished": "2026-12-24T02:56:37",
+    "info": {
+      "method_failed": false
+    },
+    "started": "2026-12-24T02:55:02",
+    "status": "done"
+  },
+  "unlearn_rl_s1_road": {
+    "finished": "2026-12-24T02:58:10",
+    "info": {
+      "method_failed": false
+    },
+    "started": "2026-12-24T02:56:31",
+    "status": "done"
+  },
+  "unlearn_rl_s2_butterfly": {
+    "finished": "2026-12-24T02:59:52",
+    "info": {
+      "method_failed": false
+    },
+    "started": "2026-12-24T02:58:15",
+    "status": "done"
+  },
+  "unlearn_rl_s2_road": {
+    "finished": "2026-12-24T03:01:28",
+    "info": {
+      "method_failed": false
+    },
+    "started": "2026-12-24T02:59:49",
+    "status": "done"
+  },
+  "unlearn_salun_s1_butterfly": {
+    "finished": "2026-12-24T02:56:23",
+    "info": {
+      "method_failed": false
+    },
+    "started": "2026-12-24T02:55:01",
+    "status": "done"
+  },
+  "unlearn_salun_s1_road": {
+    "finished": "2026-12-24T02:58:06",
+    "info": {
+      "method_failed": false
+    },
+    "started": "2026-12-24T02:56:47",
+    "status": "done"
+  },
+  "unlearn_salun_s2_butterfly": {
+    "finished": "2026-12-24T02:59:41",
+    "info": {
+      "method_failed": false
+    },
+    "started": "2026-12-24T02:58:20",
+    "status": "done"
+  },
+  "unlearn_salun_s2_road": {
+    "finished": "2026-12-24T03:01:21",
+    "info": {
+      "method_failed": false
+    },
+    "started": "2026-12-24T03:00:02",
+    "status": "done"
+  }
+}
